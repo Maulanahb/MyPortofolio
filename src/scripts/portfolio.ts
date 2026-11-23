@@ -24,7 +24,7 @@ import {
   initCountUp
 } from './motion';
 import { techIconIds } from '../data/tech-icon-ids';
-import { normalizePaletteId } from './reactbits-math';
+import { normalizePaletteId, computeRadialBloomRadius } from './reactbits-math';
 
 // State
 const overlayStack: HTMLElement[] = [];
@@ -311,10 +311,7 @@ export function setPalette(
     transition.ready
       .then(() => {
         const { x, y } = origin;
-        const endRadius = Math.hypot(
-          Math.max(x, window.innerWidth - x),
-          Math.max(y, window.innerHeight - y)
-        );
+        const endRadius = computeRadialBloomRadius(x, y, window.innerWidth, window.innerHeight);
 
         document.documentElement.animate(
           {
@@ -484,10 +481,10 @@ export function initPortfolioApp(): void {
   const paletteButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-palette-option]')];
 
   paletteButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', (e: MouseEvent) => {
       const optionId = btn.dataset.paletteOption;
       if (optionId && optionId !== document.body.dataset.palette) {
-        setPalette(optionId, true);
+        setPalette(optionId, true, { x: e.clientX, y: e.clientY });
       }
     });
   });
@@ -515,7 +512,11 @@ export function initPortfolioApp(): void {
       const targetBtn = paletteButtons[nextIdx];
       const optionId = targetBtn?.dataset.paletteOption;
       if (optionId) {
-        setPalette(optionId, true);
+        const rect = targetBtn.getBoundingClientRect();
+        setPalette(optionId, true, {
+          x: rect.left + rect.width / 2,
+          y: rect.top + rect.height / 2
+        });
         targetBtn.focus();
       }
     }

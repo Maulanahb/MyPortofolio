@@ -268,3 +268,29 @@ export function stepDamped2D(
   const settled = x === cleanZero(tx) && y === cleanZero(ty);
   return { x, y, settled };
 }
+
+/**
+ * Computes the maximum Euclidean distance from an origin point (x, y)
+ * to any of the four corners of a viewport of dimensions (viewportWidth, viewportHeight).
+ * Used for coordinate-aware radial bloom clip-path View Transitions.
+ */
+export function computeRadialBloomRadius(
+  x: number,
+  y: number,
+  viewportWidth: number,
+  viewportHeight: number
+): number {
+  if (
+    !Number.isFinite(x) ||
+    !Number.isFinite(y) ||
+    !Number.isFinite(viewportWidth) ||
+    !Number.isFinite(viewportHeight) ||
+    viewportWidth <= 0 ||
+    viewportHeight <= 0
+  ) {
+    return 0;
+  }
+  const maxX = Math.max(x, viewportWidth - x);
+  const maxY = Math.max(y, viewportHeight - y);
+  return Math.hypot(maxX, maxY);
+}

@@ -11,7 +11,8 @@ import {
   normalizePaletteId,
   computePosterTilt,
   dampValue,
-  stepDamped2D
+  stepDamped2D,
+  computeRadialBloomRadius
 } from '../src/scripts/reactbits-math.ts';
 
 test('computeMagnetOffset returns zero on center or inactive pointer', () => {
@@ -134,4 +135,16 @@ test('stepDamped2D glides smoothly and reports settled=true once converged', () 
 
   const done = stepDamped2D(3.999, -3.999, 4, -4, 12, 1 / 60, 0.005);
   assert.deepEqual(done, { x: 4, y: -4, settled: true });
+});
+
+test('computeRadialBloomRadius calculates corner distance and handles edge bounds', () => {
+  const centerRadius = computeRadialBloomRadius(500, 400, 1000, 800);
+  assert.equal(Math.round(centerRadius), 640);
+
+  const cornerRadius = computeRadialBloomRadius(0, 0, 1000, 800);
+  assert.equal(Math.round(cornerRadius), 1281);
+
+  assert.equal(computeRadialBloomRadius(10, 10, 0, 500), 0);
+  assert.equal(computeRadialBloomRadius(10, 10, -100, 500), 0);
+  assert.equal(computeRadialBloomRadius(Number.NaN, 10, 1000, 500), 0);
 });
