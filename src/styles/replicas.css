@@ -15,53 +15,29 @@
   justify-content: space-between;
 }
 
-.project-art::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(
-    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    rgba(255, 255, 255, 0.14),
-    transparent 62%
-  );
-  opacity: 0;
-  transition: opacity 0.22s ease;
-}
-
-.project-card:hover .project-art::after {
-  opacity: 1;
-}
-
-/* Poster Background Palettes */
+/* Poster Background Palettes: one flat brand colour per product, no neon gradients */
 .poster-cuciin {
-  background-color: #072836;
-  background-image: linear-gradient(142deg, #072836 0%, #0b4154 54%, #0e7490 100%);
+  background: #0b3442;
   color: #f8fafc;
 }
 
 .poster-bawanghub {
-  background-color: #052e23;
-  background-image: linear-gradient(150deg, #052e23 0%, #065f46 58%, #047857 100%);
+  background: #0b3b2e;
   color: #f8fafc;
 }
 
 .poster-lapangku {
-  background-color: #072b18;
-  background-image: linear-gradient(150deg, #072b18 0%, #14532d 56%, #15803d 100%);
+  background: #123a24;
   color: #f8fafc;
 }
 
 .poster-ivss {
-  background-color: #071324;
-  background-image: linear-gradient(150deg, #071324 0%, #0a192f 56%, #1e3a8a 100%);
+  background: #0b1830;
   color: #f8fafc;
 }
 
 .poster-aiaas {
-  background-color: #f5f1e6;
-  background-image: radial-gradient(rgba(20, 20, 20, 0.1) 1px, transparent 1px);
-  background-size: 16px 16px;
+  background: #f5f1e6;
   color: #141414;
 }
 
