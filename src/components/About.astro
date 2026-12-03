@@ -1,22 +1,13 @@
 ---
 import { SITE_CONFIG, SKILL_GROUPS } from '../data/projects';
 
-const loopSkillsMap = new Map<string, { iconId: string; name: string }>();
-for (const group of SKILL_GROUPS) {
-  for (const icon of group.icons ?? []) {
-    if (!loopSkillsMap.has(icon.iconId)) {
-      loopSkillsMap.set(icon.iconId, { iconId: icon.iconId, name: icon.name });
-    }
-  }
-}
-const loopSkills = Array.from(loopSkillsMap.values());
 ---
 
 <section class="section" id="tentang" aria-labelledby="about-title">
   <div class="shell">
     <div class="section-head">
     <div>
-      <h2 class="section-title display" id="about-title">Tentang <span class="title-highlight rb-gradient-text">Saya</span></h2>
+      <h2 class="section-title display" id="about-title">Tentang <span class="title-highlight">Saya</span></h2>
       <p class="section-subtitle">Latar belakang studi di Polinema, cara saya menyusun kebutuhan sistem, dan stack yang sehari-hari saya pakai.</p>
     </div>
   </div>
@@ -107,50 +98,12 @@ const loopSkills = Array.from(loopSkillsMap.values());
       </div>
     </div>
 
-    <!-- React Bits LogoLoop: Continuous Interactive Tech Stack Marquee -->
-    <div class="logo-loop-shell" aria-label="Pita ikhtisar tech stack interaktif">
-      <div class="logo-loop-viewport">
-        <div class="logo-loop-track-wrap">
-          {[false, true].map(isClone => (
-            <div
-              class="logo-loop-track"
-              data-logo-loop-primary={!isClone ? '' : undefined}
-              data-logo-loop-clone={isClone ? '' : undefined}
-              aria-hidden={isClone ? 'true' : undefined}
-              role={!isClone ? 'list' : undefined}
-            >
-              {loopSkills.map(icon => (
-                <div class="logo-loop-item" role={!isClone ? 'listitem' : undefined}>
-                  <button
-                    type="button"
-                    class="logo-loop-chip"
-                    data-skill-id={icon.iconId}
-                    data-skill-name={icon.name}
-                    aria-pressed="false"
-                    tabindex={isClone ? -1 : undefined}
-                    aria-hidden={isClone ? 'true' : undefined}
-                  >
-                    <svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                      <use href={`#tech-${icon.iconId}`} />
-                    </svg>
-                    <span>{icon.name}</span>
-                  </button>
-                </div>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-
     <div class="skill-groups si-skill-grid">
       {SKILL_GROUPS.map((group, idx) => (
         <article class={`skill-box ${group.proofs ? 'skill-card-wide' : ''}`} data-flowing-row data-reveal style={`--rb-list-i: ${idx};`}>
           <div class="skill-card-top">
-            <span class="skill-index-num mono">{`0${idx + 1} // STACK`}</span>
             <h4 class="display">{group.title}</h4>
             <span class="skill-subtitle">{group.subtitle}</span>
-            <span class="skill-row-arrow mono" aria-hidden="true">↗</span>
           </div>
 
           <div class="skill-row-body">

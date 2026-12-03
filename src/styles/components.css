@@ -1255,113 +1255,6 @@ body[data-palette='obsidian'] .theme-switch-btn[data-palette-option='obsidian'] 
   display: none;
 }
 
-/* React Bits LogoLoop: Continuous Interactive Tech Marquee */
-.logo-loop-shell {
-  margin-bottom: 18px;
-  position: relative;
-}
-
-.logo-loop-viewport {
-  overflow: hidden;
-  border-radius: 14px;
-  border: 1px solid var(--line);
-  background: var(--paper-2);
-  padding: 9px 12px;
-  box-shadow: var(--shadow-sm);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-}
-
-.logo-loop-track-wrap {
-  display: flex;
-  width: max-content;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes rbLogoLoopScroll {
-    from {
-      transform: translate3d(0, 0, 0);
-    }
-    to {
-      transform: translate3d(-50%, 0, 0);
-    }
-  }
-
-  .logo-loop-track-wrap {
-    animation: rbLogoLoopScroll 44s linear infinite;
-  }
-
-  .logo-loop-shell:hover .logo-loop-track-wrap,
-  .logo-loop-shell:focus-within .logo-loop-track-wrap {
-    animation-play-state: paused;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  [data-logo-loop-clone] {
-    display: none;
-  }
-
-  .logo-loop-viewport {
-    overflow-x: auto;
-    padding-inline: 10px;
-    -webkit-mask-image: none;
-    mask-image: none;
-    scrollbar-width: thin;
-  }
-}
-
-.logo-loop-track {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding-right: 8px;
-  flex-shrink: 0;
-}
-
-.logo-loop-item {
-  flex-shrink: 0;
-}
-
-.logo-loop-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 36px;
-  padding: 6px 12px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--line);
-  background: var(--paper);
-  color: var(--ink);
-  font-size: 12.5px;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    border-color 0.16s ease,
-    background-color 0.16s ease,
-    color 0.16s ease,
-    transform 0.16s ease;
-}
-
-.logo-loop-chip:hover {
-  border-color: var(--line-strong);
-  background: var(--surface-3);
-  transform: translateY(-1px);
-}
-
-.logo-loop-chip[aria-pressed='true'] {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent-strong);
-}
-
-.logo-loop-chip .skill-icon {
-  width: 15px;
-  height: 15px;
-  flex-shrink: 0;
-}
-
 .skill-bridge-inner {
   display: flex;
   flex-wrap: wrap;
@@ -2645,9 +2538,7 @@ footer {
 [data-decrypt-hover] { display: inline-block; }
 
 .rb-float-word { display: inline-block; transform-origin: 50% 100%; }
-.skill-index-num { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
 .skill-row-body { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
-.skill-row-arrow { color: var(--accent); font-size: 20px; margin-top: 8px; }
 .exp-timeline-meta { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .exp-timeline-body { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
 .channel-arrow { color: var(--accent); flex-shrink: 0; }
@@ -2692,11 +2583,10 @@ footer {
 
 @media (prefers-reduced-motion: no-preference) {
   [data-flowing-row]::after { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
-  .skill-box h4, .cred-name, .channel-card strong, .skill-row-arrow, .channel-arrow, .ledger-arrow {
+  .skill-box h4, .cred-name, .channel-card strong, .channel-arrow, .ledger-arrow {
     transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   }
   [data-flowing-row]:is(:hover, :focus-within) :is(h4, .cred-name, strong) { transform: translateX(4px); }
-  [data-flowing-row]:is(:hover, :focus-within) :is(.skill-row-arrow, .channel-arrow, .ledger-arrow) { transform: translate(3px, -3px); }
 
   @keyframes rbScrollFloat {
     from { transform: translate3d(0, 12px, 0) rotate(3deg) scale(0.96); opacity: 0.55; }
@@ -2924,7 +2814,6 @@ footer {
   .exp-card { grid-template-columns: 1fr; gap: 18px; }
   .exp-timeline-meta { flex-direction: row; flex-wrap: wrap; align-items: center; }
   .skill-card-top { padding-right: 28px; }
-  .skill-row-arrow { position: absolute; top: 0; right: 0; }
   .about-meta-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

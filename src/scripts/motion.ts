@@ -231,7 +231,7 @@ export function initProjectFilterAndSkillBridge(
   const skillPillReset = document.getElementById('project-skill-filter-reset');
 
   const skillChips = Array.from(
-    document.querySelectorAll<HTMLButtonElement>('.skill-chip[data-skill-id], .logo-loop-chip[data-skill-id]')
+    document.querySelectorAll<HTMLButtonElement>('.skill-chip[data-skill-id]')
   );
   const bridgeBar = document.getElementById('skill-bridge-bar');
   const bridgeTitle = document.getElementById('skill-bridge-title');
