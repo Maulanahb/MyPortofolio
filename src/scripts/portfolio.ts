@@ -10,15 +10,10 @@ import {
   prefersReducedMotion,
   animateOpenOverlay,
   animateCloseOverlay,
-  initPointerSpotlight,
   initHeroRoleDock,
   initInteractiveLanyard,
   initProjectFilterAndSkillBridge,
-  initMagnetElements,
-  initClickSpark,
   initAnimatedContent,
-  initDecryptedText,
-  initRotatingText,
   initEditorialMotion,
   initCountUp
 } from './motion';
@@ -680,17 +675,12 @@ export function initPortfolioApp(): void {
   });
 
   // 10. Interactive Motion & Workbench Runtime (Spotlight, Role Dock, Page Swarm, Lanyard, React Bits Ports, Project Filters)
-  initPointerSpotlight();
   initHeroRoleDock();
   initInteractiveLanyard(notify);
   initProjectFilterAndSkillBridge(showProjectDetail, () => {
     fitPreviewsCached?.();
   });
-  initMagnetElements();
-  initClickSpark();
   initAnimatedContent();
-  initDecryptedText();
-  initRotatingText();
   initEditorialMotion();
   initCountUp();
 }

@@ -45,44 +45,6 @@
   transition: background-color 0.24s ease;
 }
 
-.header-progress-track {
-  position: absolute;
-  inset: auto 22px 0;
-  height: 2px;
-  border-radius: 2px;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.scroll-progress-line {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: var(--accent);
-  opacity: 0;
-  transform-origin: left center;
-  transform: scaleX(0);
-}
-
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .scroll-progress-line {
-      opacity: 0.72;
-      animation: headerScrollProgress linear both;
-      animation-timeline: scroll(root block);
-    }
-  }
-}
-
-@keyframes headerScrollProgress {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
 .site-header.is-scrolled .header-inner {
   box-shadow: var(--shadow-md);
   border-color: var(--line-strong);
@@ -235,22 +197,6 @@ body[data-palette='obsidian'] .theme-switch-btn[data-palette-option='obsidian'] 
   }
 }
 
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  [data-magnet] {
-    translate: var(--mag-x, 0px) var(--mag-y, 0px);
-    transition:
-      transform var(--dur-fast) var(--ease-smooth),
-      background-color var(--dur-fast) ease,
-      border-color var(--dur-fast) ease,
-      color var(--dur-fast) ease,
-      box-shadow var(--dur-fast) ease;
-  }
-
-  [data-magnet].is-magnet-active {
-    will-change: translate;
-  }
-}
-
 /* --------------------------------------------------------------------------
    2. BUTTON SYSTEM
    -------------------------------------------------------------------------- */
@@ -380,54 +326,6 @@ body[data-palette='obsidian'] .theme-switch-btn[data-palette-option='obsidian'] 
 
 .section-title .title-highlight {
   color: var(--accent);
-}
-
-/* React Bits GradientText: flowing metallic accent sheen */
-.rb-gradient-text {
-  background-image: linear-gradient(
-    105deg,
-    var(--accent) 0%,
-    var(--accent-strong) 38%,
-    #0284c7 68%,
-    var(--accent) 100%
-  );
-  background-size: 240% 100%;
-  background-position: 0% 50%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-body[data-palette='obsidian'] .rb-gradient-text {
-  background-image: linear-gradient(
-    105deg,
-    #38bdf8 0%,
-    var(--accent) 36%,
-    #818cf8 70%,
-    #38bdf8 100%
-  );
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes rbGradientFlow {
-    0% {
-      background-position: 0% 50%;
-    }
-    50% {
-      background-position: 100% 50%;
-    }
-    100% {
-      background-position: 0% 50%;
-    }
-  }
-
-  .rb-gradient-text {
-    animation: rbGradientFlow 11s ease-in-out infinite;
-  }
-
-  .rb-gradient-text[data-gradient-paused='true'] {
-    animation-play-state: paused;
-  }
 }
 
 .section-subtitle {
@@ -623,30 +521,6 @@ body[data-palette='obsidian'] .rb-gradient-text {
   font-weight: 600;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .status-pill.rb-shiny-pill::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    width: 48%;
-    background: linear-gradient(105deg, transparent 0%, var(--accent-soft) 50%, transparent 100%);
-    transform: translateX(-140%) skewX(-18deg);
-    animation: rbStatusSheen 5.2s ease-in-out infinite;
-    pointer-events: none;
-  }
-
-  @keyframes rbStatusSheen {
-    0%,
-    62%,
-    100% {
-      transform: translateX(-140%) skewX(-18deg);
-    }
-    86% {
-      transform: translateX(260%) skewX(-18deg);
-    }
-  }
-}
-
 .status-dot {
   width: 7px;
   height: 7px;
@@ -676,29 +550,6 @@ body[data-palette='obsidian'] .rb-gradient-text {
   overflow-wrap: break-word;
 }
 
-.rb-blur-word {
-  display: inline-block;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes rbBlurEnter {
-    from {
-      opacity: 0;
-      filter: blur(8px);
-      transform: translate3d(0, 8px, 0);
-    }
-    to {
-      opacity: 1;
-      filter: blur(0);
-      transform: translate3d(0, 0, 0);
-    }
-  }
-
-  .rb-blur-word {
-    animation: rbBlurEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--rb-word-i, 0) * 42ms) both;
-  }
-}
-
 .hero-title .hero-name {
   color: var(--accent);
   display: block;
@@ -707,46 +558,6 @@ body[data-palette='obsidian'] .rb-gradient-text {
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.02em;
-}
-
-/* React Bits RotatingText: 1-cell grid stack so role transitions never shift height */
-.rb-rotating-wrap {
-  display: inline-grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: baseline;
-  overflow: clip;
-  vertical-align: bottom;
-}
-
-.rb-rotating-item {
-  grid-area: 1 / 1;
-  opacity: 0;
-  transform: translate3d(0, 82%, 0);
-  pointer-events: none;
-  transition:
-    transform 0.44s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.3s ease;
-}
-
-.rb-rotating-item.is-active {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-  pointer-events: auto;
-}
-
-.rb-rotating-item.is-exiting {
-  opacity: 0;
-  transform: translate3d(0, -82%, 0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .rb-rotating-item {
-    transform: none;
-    transition: opacity 0.2s ease;
-  }
-  .rb-rotating-item.is-exiting {
-    transform: none;
-  }
 }
 
 .hero-desc {
@@ -1244,66 +1055,6 @@ body[data-palette='obsidian'] .rb-gradient-text {
 .lanyard-back-loc {
   font-size: 11.5px;
   color: var(--muted);
-}
-
-/* --------------------------------------------------------------------------
-   5. POINTER SPOTLIGHT & COMPOSITOR MOTION OPT-INS
-   -------------------------------------------------------------------------- */
-[data-spotlight] {
-  position: relative;
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  [data-spotlight]::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0;
-    background: radial-gradient(
-      360px circle at var(--mx, 50%) var(--my, 50%),
-      var(--accent-soft),
-      transparent 70%
-    );
-    transition: opacity 0.25s ease;
-  }
-
-  [data-spotlight]:hover::before {
-    opacity: 0.72;
-  }
-
-  /* React Bits BorderGlow: 1px perimeter light ring tracked via existing --mx / --my */
-  [data-spotlight]::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    padding: 1px;
-    border-radius: inherit;
-    pointer-events: none;
-    z-index: 2;
-    opacity: 0;
-    background: radial-gradient(
-      240px circle at var(--mx, 50%) var(--my, 50%),
-      var(--accent),
-      transparent 72%
-    );
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    mask-composite: exclude;
-    transition: opacity 0.25s ease;
-  }
-
-  [data-spotlight]:hover::after {
-    opacity: 0.78;
-  }
-
-  [data-spotlight] > * {
-    position: relative;
-    z-index: 1;
-  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -2877,24 +2628,6 @@ footer {
   transform: translateX(-50%) translateY(0);
 }
 
-/* --------------------------------------------------------------------------
-   12. OPEN-CANVAS REACT BITS PORTS (no external runtime)
-   -------------------------------------------------------------------------- */
-.rb-true-focus-group .hero-role-tab {
-  color: var(--muted);
-  opacity: 1;
-}
-
-.rb-true-focus-group[data-focus-ready] .hero-role-tab:not([aria-selected='true']):not(:hover):not(:focus-visible) {
-  filter: blur(0.35px);
-}
-
-.rb-true-focus-group .hero-role-tab:is([aria-selected='true'], :hover, :focus-visible) {
-  opacity: 1;
-  filter: none;
-  color: var(--ink);
-}
-
 .hero-role-tab[aria-selected='true'] {
   text-decoration: underline;
   text-underline-offset: 6px;
@@ -2905,40 +2638,11 @@ footer {
   text-decoration: none;
 }
 
-.tf-frame {
-  display: none;
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: var(--tf-width);
-  height: var(--tf-height);
-  transform: translate(var(--tf-x), var(--tf-y));
-  pointer-events: none;
-}
-
-[data-focus-ready] .tf-frame { display: block; }
-
-.tf-corner {
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  border: 0 solid var(--accent);
-}
-
 .tf-tl { top: 0; left: 0; border-width: 1px 0 0 1px; }
 .tf-tr { top: 0; right: 0; border-width: 1px 1px 0 0; }
 .tf-bl { bottom: 0; left: 0; border-width: 0 0 1px 1px; }
 .tf-br { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
-
-.rb-decrypting { position: relative; }
 [data-decrypt-hover] { display: inline-block; }
-.rb-decrypt-source { opacity: 0; }
-.rb-decrypt-display {
-  position: absolute;
-  inset: 0;
-  overflow: clip;
-  pointer-events: none;
-}
 
 .rb-float-word { display: inline-block; transform-origin: 50% 100%; }
 .skill-index-num { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
@@ -2987,9 +2691,6 @@ footer {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .tf-frame {
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-  }
   [data-flowing-row]::after { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
   .skill-box h4, .cred-name, .channel-card strong, .skill-row-arrow, .channel-arrow, .ledger-arrow {
     transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -3039,10 +2740,6 @@ footer {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .rb-true-focus-group .hero-role-tab { filter: none; transition: none; }
-}
-
 /* --------------------------------------------------------------------------
    13. MOBILE & TABLET RESPONSIVE LAYOUT
    -------------------------------------------------------------------------- */
@@ -3070,9 +2767,6 @@ footer {
     min-height: 48px;
     padding: 6px 8px 6px 14px;
     border-radius: var(--radius-pill);
-  }
-  .header-progress-track {
-    inset: auto 20px 0;
   }
   .header-actions {
     margin-left: auto;

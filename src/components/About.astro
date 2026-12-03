@@ -21,7 +21,7 @@ const loopSkills = Array.from(loopSkillsMap.values());
     </div>
   </div>
 
-  <div class="about-grid" data-spotlight>
+  <div class="about-grid">
     <!-- Open editorial statement -->
     <div class="about-badge" data-reveal>
       <div class="big-quote display" data-scroll-float>
@@ -35,27 +35,27 @@ const loopSkills = Array.from(loopSkillsMap.values());
 
       <div class="about-meta-list">
         <div class="about-meta-item">
-          <span class="meta-label mono" data-decrypt>Pendidikan</span>
+          <span class="meta-label mono">Pendidikan</span>
           <strong>{SITE_CONFIG.program} · {SITE_CONFIG.campus}</strong>
         </div>
         <div class="about-meta-item">
-          <span class="meta-label mono" data-decrypt>Semester</span>
+          <span class="meta-label mono">Semester</span>
           <strong>{SITE_CONFIG.semester} · Angkatan 2024</strong>
         </div>
         <div class="about-meta-item">
-          <span class="meta-label mono" data-decrypt>Fokus</span>
+          <span class="meta-label mono">Fokus</span>
           <strong>{SITE_CONFIG.role}</strong>
         </div>
         <div class="about-meta-item">
-          <span class="meta-label mono" data-decrypt>Stack Utama</span>
+          <span class="meta-label mono">Stack Utama</span>
           <strong>Laravel, React, Flutter, PostgreSQL</strong>
         </div>
         <div class="about-meta-item">
-          <span class="meta-label mono" data-decrypt>GitHub</span>
+          <span class="meta-label mono">GitHub</span>
           <strong>github.com/{SITE_CONFIG.githubHandle}</strong>
         </div>
         <div class="about-meta-item">
-          <span class="meta-label mono" data-decrypt>Status</span>
+          <span class="meta-label mono">Status</span>
           <strong>{SITE_CONFIG.availability}</strong>
         </div>
       </div>
@@ -143,11 +143,11 @@ const loopSkills = Array.from(loopSkillsMap.values());
       </div>
     </div>
 
-    <div class="skill-groups si-skill-grid" data-spotlight>
+    <div class="skill-groups si-skill-grid">
       {SKILL_GROUPS.map((group, idx) => (
         <article class={`skill-box ${group.proofs ? 'skill-card-wide' : ''}`} data-flowing-row data-reveal style={`--rb-list-i: ${idx};`}>
           <div class="skill-card-top">
-            <span class="skill-index-num mono" data-decrypt>{`0${idx + 1} // STACK`}</span>
+            <span class="skill-index-num mono">{`0${idx + 1} // STACK`}</span>
             <h4 class="display">{group.title}</h4>
             <span class="skill-subtitle">{group.subtitle}</span>
             <span class="skill-row-arrow mono" aria-hidden="true">↗</span>

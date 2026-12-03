@@ -30,46 +30,23 @@ const ROLE_LENSES = [
     ]
   }
 ];
-const fullNameWords = SITE_CONFIG.fullName.trim().split(/\s+/);
-const rotatingRoles = [
-  'System Analyst & Product Builder',
-  'Full-Stack Laravel & React Dev',
-  'Mobile Flutter & AI Developer'
-];
 ---
 <section class="hero" aria-labelledby="hero-title">
   <div class="shell">
     <div class="hero-grid">
     <!-- Primary profile architectural sheet -->
-    <div class="hero-main-panel" data-spotlight>
+    <div class="hero-main-panel">
       <div class="hero-lead-content">
         <div class="hero-status-row" data-enter="1">
-          <span class="status-pill rb-shiny-pill">
+          <span class="status-pill">
             <span class="status-dot" aria-hidden="true"></span>
             <span>{SITE_CONFIG.availability}</span>
           </span>
         </div>
 
         <h1 class="hero-title display" id="hero-title">
-          {fullNameWords.map((word, idx) => (
-            <>
-              <span class="rb-blur-word" style={`--rb-word-i: ${idx};`}>{word}</span>
-              {idx < fullNameWords.length - 1 ? ' ' : ''}
-            </>
-          ))}
-          <span class="hero-name">
-            <span class="sr-only">{SITE_CONFIG.role}</span>
-            <span class="rb-rotating-wrap" data-rotating-text aria-hidden="true">
-              {rotatingRoles.map((roleTitle, idx) => (
-                <span
-                  class={`rb-rotating-item rb-gradient-text${idx === 0 ? ' is-active' : ''}`}
-                  data-rotating-item
-                >
-                  {roleTitle}
-                </span>
-              ))}
-            </span>
-          </span>
+          {SITE_CONFIG.fullName}
+          <span class="hero-name">{SITE_CONFIG.role}</span>
         </h1>
 
         <p class="hero-desc" data-enter="3">
@@ -77,19 +54,19 @@ const rotatingRoles = [
         </p>
 
         <div class="hero-actions" data-enter="3">
-          <a class="button primary hero-btn-primary" href="#pekerjaan" data-magnet data-spark>
+          <a class="button primary hero-btn-primary" href="#pekerjaan">
             <svg class="btn-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>
             </svg>
             <span>Lihat Proyek</span>
           </a>
-          <a class="button hero-btn-icon" href={SITE_CONFIG.cvUrl} download="CV-Maulana-Ahmad-Bukhori.pdf" aria-label="Unduh CV (PDF)" title="Unduh CV (PDF)" data-magnet data-spark>
+          <a class="button hero-btn-icon" href={SITE_CONFIG.cvUrl} download="CV-Maulana-Ahmad-Bukhori.pdf" aria-label="Unduh CV (PDF)" title="Unduh CV (PDF)">
             <svg class="btn-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/>
             </svg>
             <span class="btn-label">Unduh CV</span>
           </a>
-          <a class="button hero-btn-icon" href="#kontak" aria-label="Kontak" title="Kontak" data-magnet data-spark>
+          <a class="button hero-btn-icon" href="#kontak" aria-label="Kontak" title="Kontak">
             <svg class="btn-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
             </svg>
@@ -101,7 +78,7 @@ const rotatingRoles = [
       <!-- Interactive role and project evidence -->
       <div class="hero-role-dock" data-enter="4">
         <div class="hero-role-head">
-          <div class="hero-role-tabs rb-true-focus-group" data-true-focus role="tablist" focusgroup="tablist nomemory" aria-label="Pilih fokus peran dan studi kasus">
+          <div class="hero-role-tabs" role="tablist" focusgroup="tablist nomemory" aria-label="Pilih fokus peran dan studi kasus">
             {ROLE_LENSES.map((lens, idx) => (
               <button
                 type="button"
@@ -111,18 +88,11 @@ const rotatingRoles = [
                 aria-controls={`hero-role-panel-${lens.id}`}
                 aria-selected={idx === 0 ? 'true' : 'false'}
                 data-role-tab={lens.id}
-                data-spark
                 {...(idx === 0 ? { focusgroupstart: '' } : {})}
               >
                 {lens.label}
               </button>
             ))}
-            <span class="tf-frame" aria-hidden="true">
-              <span class="tf-corner tf-tl"></span>
-              <span class="tf-corner tf-tr"></span>
-              <span class="tf-corner tf-bl"></span>
-              <span class="tf-corner tf-br"></span>
-            </span>
           </div>
         </div>
 
@@ -138,11 +108,11 @@ const rotatingRoles = [
               tabindex={idx === 0 ? 0 : undefined}
             >
               <div class="hero-role-card">
-                <p class="hero-role-summary" data-role-summary data-decrypt={idx === 0 ? '' : undefined}>{lens.summary}</p>
+                <p class="hero-role-summary" data-role-summary>{lens.summary}</p>
                 <div class="hero-proof-links">
                   {lens.proofs.map(proof => (
                     <button type="button" class="hero-proof-chip mono" data-project={proof.id}>
-                      <span data-decrypt-hover>{proof.name}</span>
+                      <span>{proof.name}</span>
                       <span aria-hidden="true">↗</span>
                     </button>
                   ))}

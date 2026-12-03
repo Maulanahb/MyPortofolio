@@ -13,11 +13,11 @@ import { EXPERIENCES, EDUCATION_INFO, CERTIFICATIONS } from '../data/projects';
     </div>
   </div>
 
-  <div class="exp-grid" data-spotlight>
+  <div class="exp-grid">
     {EXPERIENCES.map((exp, idx) => (
       <article class="exp-card" data-animated-list data-timeline-node style={`--rb-list-i: ${idx};`}>
         <div class="exp-timeline-meta">
-          <span class="exp-period mono" data-decrypt>{exp.period}</span>
+          <span class="exp-period mono">{exp.period}</span>
           <span class="exp-type-badge mono">{exp.type}</span>
         </div>
         <div class="exp-timeline-body">
@@ -52,7 +52,7 @@ import { EXPERIENCES, EDUCATION_INFO, CERTIFICATIONS } from '../data/projects';
     </div>
   </div>
 
-  <div class="edu-credentials-grid" data-spotlight>
+  <div class="edu-credentials-grid">
     <!-- Open education record -->
     <article class="edu-main-card" data-reveal>
       <h3 class="edu-campus display">{EDUCATION_INFO.campus}</h3>
@@ -63,15 +63,15 @@ import { EXPERIENCES, EDUCATION_INFO, CERTIFICATIONS } from '../data/projects';
 
       <div class="edu-stats-strip">
         <div class="edu-stat-box">
-          <span class="mono" data-decrypt>Periode</span>
+          <span class="mono">Periode</span>
           <strong data-countup-start="2020" data-countup-target="2024" data-countup-suffix=" – Sekarang">{EDUCATION_INFO.period}</strong>
         </div>
         <div class="edu-stat-box">
-          <span class="mono" data-decrypt>Semester</span>
+          <span class="mono">Semester</span>
           <strong data-countup-start="1" data-countup-target="5" data-countup-prefix="Semester ">{EDUCATION_INFO.semester}</strong>
         </div>
         <div class="edu-stat-box highlight">
-          <span class="mono" data-decrypt>Status</span>
+          <span class="mono">Status</span>
           <strong class="status-inline"><span class="status-dot" aria-hidden="true"></span>{EDUCATION_INFO.status}</strong>
         </div>
       </div>
