@@ -132,7 +132,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     stack: ["Laravel", "PostgreSQL", "Tailwind CSS", "Alpine.js", "PHPUnit"],
     domains: ["web"],
-    skillIds: ["laravel", "php", "postgresql", "tailwindcss", "prd", "erd", "matview", "rbac", "cloudcost", "git", "github"],
+    skillIds: ["laravel", "php", "postgresql", "tailwindcss", "alpinedotjs", "phpunit", "prd", "erd", "rbac", "git", "github"],
     theme: "pos",
     brandColor: "#0e7490",
     sfx: "CHA-CHING!",
@@ -174,7 +174,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     stack: ["React", "TypeScript", "Gemini API", "Tailwind CSS", "Firebase", "Express.js", "Docker"],
     domains: ["web", "ai"],
-    skillIds: ["react", "typescript", "javascript", "nodejs", "tailwindcss", "googlegemini", "firebase-auth", "docker", "googlecloud", "git", "github"],
+    skillIds: ["react", "typescript", "javascript", "nodejs", "express", "tailwindcss", "googlegemini", "firebase", "docker", "googlecloud", "git"],
     theme: "agri",
     brandColor: "#059669",
     sfx: "GROW!",
@@ -216,7 +216,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     stack: ["Flutter", "Dart", "Riverpod", "Firestore", "Midtrans", "Firebase Auth"],
     domains: ["mobile"],
-    skillIds: ["flutter", "dart", "firebase-auth", "midtrans", "rbac", "git", "github"],
+    skillIds: ["flutter", "dart", "riverpod", "firebase", "midtrans", "rbac", "git"],
     theme: "sport",
     brandColor: "#1B6B3A",
     sfx: "TAP!",
@@ -259,7 +259,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     stack: ["PHP 8", "PostgreSQL", "JavaScript", "HTML & CSS", "RBAC"],
     domains: ["web"],
-    skillIds: ["php", "postgresql", "javascript", "erd", "matview", "rbac", "git", "github"],
+    skillIds: ["php", "postgresql", "javascript", "erd", "rbac", "git"],
     theme: "lab",
     brandColor: "#0A192F",
     sfx: "SCAN!",
@@ -300,7 +300,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     stack: ["React", "TypeScript", "PHP 8", "Gemini API", "Tailwind CSS", "MySQL"],
     domains: ["web", "ai"],
-    skillIds: ["react", "typescript", "php", "mysql", "tailwindcss", "googlegemini", "prd", "erd", "matview", "ai-json", "git", "github"],
+    skillIds: ["react", "typescript", "php", "mysql", "tailwindcss", "googlegemini", "prd", "erd", "git"],
     theme: "fintech",
     brandColor: "#0B63F6",
     sfx: "SIMPAN!",
@@ -406,8 +406,8 @@ export const PROCESS_STEPS: ProcessStep[] = [
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
-    title: "Bahasa & Framework",
-    subtitle: "Web, mobile, dan pemrosesan data",
+    title: "Web & Mobile",
+    subtitle: "Frontend, backend, dan aplikasi mobile",
     icons: [
       { name: "PHP", iconId: "php" },
       { name: "Laravel", iconId: "laravel" },
@@ -415,53 +415,44 @@ export const SKILL_GROUPS: SkillGroup[] = [
       { name: "JavaScript", iconId: "javascript" },
       { name: "React", iconId: "react" },
       { name: "Node.js", iconId: "nodejs" },
+      { name: "Express.js", iconId: "express" },
       { name: "Flutter", iconId: "flutter" },
       { name: "Dart", iconId: "dart" },
+      { name: "Riverpod", iconId: "riverpod" },
       { name: "Python", iconId: "python" },
+      { name: "Tailwind CSS", iconId: "tailwindcss" },
+      { name: "Alpine.js", iconId: "alpinedotjs" }
+    ]
+  },
+  {
+    title: "Database & Analisis Sistem",
+    subtitle: "Perancangan sistem, struktur data, dan hak akses",
+    icons: [
       { name: "PostgreSQL", iconId: "postgresql" },
       { name: "MySQL", iconId: "mysql" },
-      { name: "Tailwind CSS", iconId: "tailwindcss" }
+      { name: "Firebase & Firestore", iconId: "firebase" },
+      { name: "PRD & System Analysis", iconId: "prd" },
+      { name: "ERD & Database Design", iconId: "erd" },
+      { name: "RBAC", iconId: "rbac" }
     ]
   },
   {
-    title: "Analisis & Desain Sistem",
-    subtitle: "Daftar kebutuhan, struktur data, dan pembagian hak akses",
+    title: "Cloud, AI & Tools",
+    subtitle: "Deployment, pengujian, pembayaran, dan kontrol versi",
     icons: [
-      { name: "Kebutuhan Sistem", iconId: "prd" },
-      { name: "Struktur Database", iconId: "erd" },
-      { name: "Optimasi Query", iconId: "matview" },
-      { name: "Hak Akses (RBAC)", iconId: "rbac" },
-      { name: "Odoo ERP", iconId: "odoo" },
-      { name: "Power BI", iconId: "powerbi" },
-      { name: "Format Data AI", iconId: "ai-json" },
-      { name: "Data Mining", iconId: "datamining" },
-      { name: "Estimasi Server", iconId: "cloudcost" }
-    ]
-  },
-  {
-    title: "Tools & Cloud",
-    subtitle: "Kontrol versi, deployment, dan integrasi API",
-    icons: [
-      { name: "Git", iconId: "git" },
-      { name: "GitHub", iconId: "github" },
+      { name: "Git & GitHub", iconId: "git" },
+      { name: "GitHub Actions", iconId: "github" },
+      { name: "PHPUnit", iconId: "phpunit" },
       { name: "Docker", iconId: "docker" },
-      { name: "Cloud Run", iconId: "googlecloud" },
+      { name: "Google Cloud Run", iconId: "googlecloud" },
       { name: "Gemini API", iconId: "googlegemini" },
-      { name: "Antigravity", iconId: "antigravity" },
-      { name: "Firebase Auth", iconId: "firebase-auth" },
-      { name: "Midtrans", iconId: "midtrans" },
-      { name: "Figma", iconId: "figma" }
+      { name: "Midtrans", iconId: "midtrans" }
     ]
   }
 ];
 
 export const SKILL_CONTEXT_NOTES: Record<string, string> = {
-  python: "Digunakan pada mata kuliah Data Mining & eksplorasi pemrosesan data di D-IV SIB Polinema.",
-  odoo: "Dipraktikkan pada studi kasus proses bisnis ERP & alur operasional modul perkuliahan.",
-  powerbi: "Digunakan untuk penyusunan dashboard indikator & visualisasi data perkuliahan Data Warehouse.",
-  datamining: "Mata kuliah Data Mining & Data Warehouse: eksplorasi pola & pra-pemrosesan dataset.",
-  antigravity: "Lingkungan kerja agen AI untuk perancangan komponen, uji coba kode, dan automasi dokumentasi.",
-  figma: "Digunakan untuk menyusun wireframe antarmuka dan design system sebelum tahap implementasi UI."
+  python: "Digunakan pada mata kuliah Data Mining & eksplorasi pemrosesan data di D-IV SIB Polinema."
 };
 
 export const EXPERIENCES: ExperienceItem[] = [
