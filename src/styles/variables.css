@@ -55,7 +55,7 @@ body[data-palette='daylight'] {
   --glass: rgba(255, 255, 255, 0.78);
 
   --ink: #1d1d1f;
-  --muted: #6e6e73;
+  --muted: #59595e;
 
   --line: rgba(0, 0, 0, 0.08);
   --line-strong: rgba(0, 0, 0, 0.16);
@@ -73,19 +73,8 @@ body[data-palette='daylight'] {
   --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.12);
   --shadow-hover: 0 14px 34px rgba(0, 0, 0, 0.09);
 
-  /* Background Atmosphere & Surface Depth Tokens */
-  --bg-glow-1: rgba(0, 102, 204, 0.2);
-  --bg-glow-2: rgba(14, 116, 144, 0.14);
-  --bg-glow-3: rgba(79, 70, 229, 0.11);
-  --bg-dot-color: rgba(29, 29, 31, 0.24);
-  --bg-rail-line: rgba(29, 29, 31, 0.13);
-  --bg-crosshair: rgba(0, 102, 204, 0.45);
-  --bg-dusk-band: rgba(176, 192, 224, 0.36);
-  --bg-dusk-muted: #4b4f58;
-  --bg-arc-line: rgba(29, 29, 31, 0.16);
-  --bg-horizon-rim: rgba(0, 102, 204, 0.38);
-  --bg-grain-opacity: 0.03;
-  --bg-grain-blend: multiply;
+  /* Background Opening Glow (single quiet layer behind hero) */
+  --bg-glow-1: rgba(0, 102, 204, 0.14);
 
   /* Typography */
   --font-display: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -128,17 +117,6 @@ body[data-palette='obsidian'] {
   --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.72);
   --shadow-hover: 0 16px 40px rgba(0, 0, 0, 0.55);
 
-  /* Background Atmosphere & Surface Depth Tokens */
-  --bg-glow-1: rgba(10, 132, 255, 0.3);
-  --bg-glow-2: rgba(20, 184, 166, 0.19);
-  --bg-glow-3: rgba(99, 102, 241, 0.2);
-  --bg-dot-color: rgba(255, 255, 255, 0.24);
-  --bg-rail-line: rgba(255, 255, 255, 0.12);
-  --bg-crosshair: rgba(56, 189, 248, 0.55);
-  --bg-dusk-band: rgba(28, 48, 96, 0.38);
-  --bg-dusk-muted: #a1a1aa;
-  --bg-arc-line: rgba(255, 255, 255, 0.16);
-  --bg-horizon-rim: rgba(10, 132, 255, 0.72);
-  --bg-grain-opacity: 0.042;
-  --bg-grain-blend: screen;
+  /* Background Opening Glow (single quiet layer behind hero) */
+  --bg-glow-1: rgba(10, 132, 255, 0.22);
 }

@@ -40,6 +40,10 @@ img {
   max-width: 100%;
 }
 
+p {
+  text-wrap: pretty;
+}
+
 /* Global Accessible Keyboard Focus Ring & Interactive States (Hallmark Floor Rule) */
 :focus-visible {
   outline: 2px solid var(--accent);

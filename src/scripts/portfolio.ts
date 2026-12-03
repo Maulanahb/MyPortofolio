@@ -554,28 +554,6 @@ export function initPortfolioApp(): void {
   });
 
   // 6. Contact Buttons & Simple Contact Form
-  const emailBtn = document.getElementById('email-button');
-  if (emailBtn) {
-    emailBtn.addEventListener('click', () => {
-      if (SITE_CONFIG.email) {
-        window.location.href = 'mailto:' + SITE_CONFIG.email;
-      } else {
-        notify('Lengkapi email pada src/data/projects.ts.');
-      }
-    });
-  }
-
-  const githubBtn = document.getElementById('github-button');
-  if (githubBtn) {
-    githubBtn.addEventListener('click', () => {
-      if (SITE_CONFIG.github) {
-        window.open(SITE_CONFIG.github, '_blank', 'noopener,noreferrer');
-      } else {
-        notify('Lengkapi github pada src/data/projects.ts.');
-      }
-    });
-  }
-
   const contactForm = document.getElementById('contact-form') as HTMLFormElement | null;
   const contactStatus = document.getElementById('contact-form-status');
   if (contactForm) {

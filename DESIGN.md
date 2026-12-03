@@ -1,89 +1,73 @@
 ---
 title: "Maulana Ahmad Bukhori — Clean Product Showcase + Bento Design System"
 category: "Personal Portfolio & Engineering Case Study Showcase"
-stack: ["Astro 6", "TypeScript", "Vanilla CSS", "HyperFrames Motion", "Playwright"]
+stack: ["Astro 5", "TypeScript", "Vanilla CSS", "Three.js"]
 source_inspo: ["Apple", "Framer", "Linear", "Vercel", "Stripe"]
 ---
 
 <!-- impeccable:design-system -->
-# Design System: MAULANA.DEV (Clean Product Showcase + Bento + HyperFrames)
+# Design System: MAULANA.DEV (Clean Product Showcase + Bento)
 
 ## 1. Visual Philosophy & Aesthetic Direction
-**Clean Product Showcase + Bento Grid + HyperFrames Motion** builds an editorial, Apple/Framer-caliber hardware/software exhibition around Maulana Ahmad Bukhori's production engineering systems:
-- **Clarity Over Ornamentation**: Crisp `1px solid var(--line)` hairlines, rounded Bento geometry (`20px` outer bento cards, `16px` studio stages, `12px` controls, `9999px` navigation pill), generous breathing room, and layered tonal elevation (`--paper` -> `--paper-2` -> `--surface-3`).
-- **Authentic UI Replicas**: All 5 interactive desktop and mobile product replicas (`BawangHub`, `Lapangku`, `PBL-IVSS`, `CUCI.IN`, `AIAAS`) live inside recessed Bento studio stages with isolated app palettes (`replicas.css`), ensuring interactive light/dark UI fidelity regardless of the portfolio shell theme.
-- **Deterministic HyperFrames Motion**: System architecture flows (`Analysis & PRD` -> `Laravel / React / Flutter / Gemini AI` -> `PostgreSQL / PHPUnit CI`) animate with timeline scrubbing and full `prefers-reduced-motion` support (`HyperFramesFlow.astro` + `hyperframes/portfolio-showcase/index.html`).
+**Clean Product Showcase + Bento Grid** presents Maulana Ahmad Bukhori's production engineering systems with clarity and restraint:
+- **Clarity Over Ornamentation**: Crisp `1px solid var(--line)` hairlines, rounded Bento geometry (`20px` outer cards, `16px` panels, `12px` controls, `9999px` navigation pill), layered tonal elevation (`--paper` -> `--paper-2` -> `--surface-3`), and a plain `--paper` canvas with only one soft blue glow behind the hero (`.bg-opening-stage`).
+- **Authentic UI Replicas**: All 5 interactive desktop and mobile product replicas (`CUCI.IN`, `BawangHub`, `Lapangku`, `Portal Lab IVSS`, `AIAAS`) live inside flat brand-coloured studio stages (`replicas.css`), keeping each product's real light/dark UI faithful regardless of the portfolio theme.
+- **One Authored 3D Moment**: The hero features a Three.js interactive 3D lanyard with a static DOM fallback for reduced motion and `0%` idle CPU when scrolled out of view. No floating scroll-along lanyard, no cursor grid canvas, and no stacked background patterns.
 
 ---
 
-## 2. Dual / Tri-Mode Theme System (`data-palette`)
+## 2. Dual-Mode Theme System (`data-palette`)
 
-Themes switch immediately on click via Header pill or Command Palette (`⌘K` / `Ctrl+K`), persisting across reloads via `localStorage('porto_palette')`. Auto-cycling on scroll is disabled to prevent visual fatigue. Root `color-scheme` stays synchronized via `:root { color-scheme: light; }` and `:root:has(body[data-palette='obsidian']) { color-scheme: dark; }`.
+Themes switch immediately on click via the Header switch (using View Transitions when supported) and persist across reloads via `localStorage('porto_palette')`. Root `color-scheme` stays synchronized via `:root:has(body[data-palette='obsidian']) { color-scheme: dark; }`.
 
-| Palette ID | Label | `--paper` (Canvas) | `--paper-2` (Surface) | `--surface-3` (Recessed) | `--ink` (Primary) | `--muted` (Secondary) | `--accent` (Action) | `--line` (Hairline) |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `daylight` | **Daylight** | `#f5f5f7` | `#ffffff` | `#e8e8ed` | `#1d1d1f` | `#6e6e73` | `#0066cc` | `rgba(0, 0, 0, 0.08)` |
-| `obsidian` | **Obsidian** | `#09090b` | `#141417` | `#1f1f25` | `#f5f5f7` | `#a1a1aa` | `#0a84ff` | `rgba(255, 255, 255, 0.10)` |
-| `graphite` | **Graphite** | `#eae9e4` | `#f7f6f2` | `#dedcd3` | `#18181b` | `#52525b` | `#2563eb` | `rgba(24, 24, 27, 0.10)` |
-
-### Tri-Mode Backdrop & Atmosphere Tokens (`--bg-*`)
-
-Every section ground adapts cleanly across Daylight, Obsidian, and Graphite while preserving high-contrast readability behind `.shell` cards (`src/styles/backgrounds.css`). The opening stage renders center-masked clamped container vertical alignment rails (`--bg-arc-line` at `--rail-x: max(var(--rail-inset), calc(50% - 600px))`) paired with a `24px` perimeter coordinate dot matrix (`--bg-dot-color`):
-
-| Palette ID | `--bg-glow-1` / `--bg-glow-2` | `--bg-dot-color` | `--bg-dusk-band` / `--bg-dusk-muted` | `--bg-arc-line` | `--bg-horizon-rim` | `--bg-grain-opacity` / `--bg-grain-blend` |
-| --- | --- | --- | --- | --- | --- | --- |
-| `daylight` | `rgba(0, 102, 204, 0.09)` / `rgba(14, 116, 144, 0.06)` | `rgba(29, 29, 31, 0.13)` | `#ebedf2` / `#55555a` | `rgba(29, 29, 31, 0.085)` | `rgba(0, 102, 204, 0.24)` | `0.024` / `multiply` |
-| `obsidian` | `rgba(10, 132, 255, 0.16)` / `rgba(20, 184, 166, 0.08)` | `rgba(255, 255, 255, 0.12)` | `#101218` / `#a1a1aa` | `rgba(255, 255, 255, 0.08)` | `rgba(10, 132, 255, 0.56)` | `0.036` / `screen` |
-| `graphite` | `rgba(37, 99, 235, 0.08)` / `rgba(120, 113, 108, 0.09)` | `rgba(24, 24, 27, 0.14)` | `#e0dfd7` / `#4a4a52` | `rgba(24, 24, 27, 0.095)` | `rgba(37, 99, 235, 0.24)` | `0.028` / `multiply` |
+| Palette ID | Label | `--paper` (Canvas) | `--paper-2` (Surface) | `--surface-3` (Recessed) | `--ink` (Primary) | `--muted` (Secondary) | `--accent` (Action) | `--line` (Hairline) | `--bg-glow-1` (Hero Glow) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `daylight` | **Daylight** | `#f5f5f7` | `#ffffff` | `#e8e8ed` | `#1d1d1f` | `#59595e` | `#0066cc` | `rgba(0, 0, 0, 0.08)` | `rgba(0, 102, 204, 0.14)` |
+| `obsidian` | **Obsidian** | `#09090b` | `#141417` | `#1f1f25` | `#f5f5f7` | `#a1a1aa` | `#0a84ff` | `rgba(255, 255, 255, 0.10)` | `rgba(10, 132, 255, 0.22)` |
 
 ---
 
 ## 3. Typography & Type Scale
 
 - **Display Font (`--font-display`)**: `'Manrope', -apple-system, BlinkMacSystemFont, sans-serif` (weights `600`, `700`, `800`).
-- **Body Font (`--font-sans`)**: `'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif` (`15px`, `line-height: 1.65`).
-- **Monospace Font (`--font-mono`)**: `'JetBrains Mono', ui-monospace, monospace` (used strictly for code tags, architecture IDs, timeline timecodes, and keyboard shortcut badges `⌘K`).
+- **Body Font (`--font-sans`)**: `'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif` (`15px`, `line-height: 1.65`, `text-wrap: pretty` on paragraphs).
+- **Monospace Font (`--font-mono`)**: `'JetBrains Mono', ui-monospace, monospace` (strictly for code/tech tags, dates, IDs, and metadata labels).
 
 ### Type Hierarchy Rules
-- Display headings use tight negative tracking (`-0.025em` to `-0.03em`) and natural mixed/sentence casing—never all-caps `Anton` comic banners.
-- Do not render uppercase tracked eyebrows (`letter-spacing > 0.12em` + `text-transform: uppercase`) above titles; use crisp neutral labels, step indices (`01`, `02`, `03`), or inline status pills instead.
+- Display headings use tight negative tracking (`-0.025em` to `-0.03em`), natural sentence casing, and solid colours (`--ink` and `--accent`)—never gradient text (`background-clip: text`).
+- No decorative numbered section kickers (`01 // STACK`) or uppercase tracked eyebrows above titles.
 
 ---
 
 ## 4. Layout Grid, Spacing & Elevation
 
-- **Max Container Width (`.shell`)**: `1200px` centered with `24px` horizontal padding (`20px` on tablet, `16px` on `<= 580px` mobile — using **Clean Recruiter Mobile**: full-width primary cards + large live previews paired with structured 2/3-column metadata sub-grids).
-- **Floating Frosted Header (`#site-header`)**: Pill-shaped sticky navbar across all viewports (single-row on desktop, 2-tier scrollable pill bar without hamburger drawer on `<= 860px`) with `backdrop-filter: blur(18px) saturate(180%)` backed by `--glass` and bordered with `1px solid var(--line)`.
-- **Bento Grid Rhythm**:
-  - **Hero Bento (`.hero-grid`)**: `minmax(0, 1.35fr) minmax(300px, 0.72fr)`, pairing primary identity/Role Dock (with `.lanyard-panel` on the right column: WebGL Three.js 4-link woven strap & brushed metallic clamp, holographic foil + 6DOF rigid-body physics, and 2-sided Credential & Link Card flip with accessible LCP/reduced-motion DOM fallback; across desktop and mobile viewports the lanyard stage rides on the frontmost normal page layer with generous unclipped drag overscan and hit-accurate pointer passthrough; when scrolled past Hero on desktop `> 1050px`, `#floating-lanyard` drops into the frontmost top-right layer above sections & `.site-header` with scroll-velocity sway & quick actions, cleanly below modals/toasts).
-  - **Pipeline Bento (`.pipeline-grid`)**: Equal 3-column system engineering cards (`1px solid var(--line)`).
-  - **HyperFrames Showcase (`.hf-showcase`)**: Deterministic interactive architecture player with Play/Pause, step selectors, and scrubber bar.
-  - **Projects Bento (`.projects-grid`)**: Asymmetric 6-column grid (`span 4` feature + `span 2` companion, followed by `span 3` + `span 3`, finishing with `span 6` full-width interactive CUCI.IN 3-screen showcase).
-  - **About & Competency (`.about-grid`, `.si-skill-grid`)**: Structured narrative alongside structured stack & engineering capabilities.
-  - **Experience & Education (`.exp-grid`, `.edu-credentials-grid`)**: Structured timeline grid + certifications & GPA panel.
+- **Max Container Width (`.shell`)**: `1200px` centered with `24px` horizontal padding (`20px` tablet, `16px` mobile).
+- **Floating Frosted Header (`#site-header`)**: Pill-shaped sticky navbar backed by `--glass` (`backdrop-filter: blur(18px) saturate(180%)`) and `1px solid var(--line)`, with clean section links and a dual-mode theme switch (no scroll-progress line).
+- **Sections**:
+  - **Hero (`.hero-grid`)**: Identity panel with static role title, CTAs, interactive Role & Proof Dock (clean tabs without decorative corner frames), paired with the Hero 3D Lanyard.
+  - **About & Skills (`.about-grid`, `.si-skill-grid`)**: Editorial split + a single interactive Tech Stack & Keahlian list (clicking any chip highlights matching projects).
+  - **Projects (`.projects-grid`)**: Filterable showcase (`Semua`, `Web`, `Mobile`, `AI Integration`) with flat brand-coloured product posters that open the full case study modal (`Modal.astro`).
+  - **Experience & Education (`.exp-grid`, `.edu-credentials-grid`)**: Timeline of engineering work + education & certifications panel.
+  - **Contact (`.contact-box`)**: Direct channels (Email, LinkedIn, GitHub), CV download, and `mailto:` contact form.
 
 ---
 
-## 5. Floor Rules & Engineering Guardrails
+## 5. Anti-Slop Floor Rules & Engineering Guardrails
 
-1. **Zero Hard Comic Artifacts**: No `3px`/`4px` black borders, no `6px 6px 0` hard offset shadows, no rotated cards, no halftone dots, and no katakana SFX overlays.
-2. **Token Discipline**: Every background, text, border, and focus color derives from CSS custom properties in `src/styles/variables.css` (`src/styles/replicas.css` cleanly scopes `--ink: #18181b` inside interactive product mockups).
-3. **Motion Restraint**:
-   - No `transition: all` anywhere in `variables.css`, `base.css`, `components.css`, or `replicas.css`.
-   - Never animate `width`, `height`, `top`, `left`, `margin`, or `padding`; animate `transform` and `opacity` only.
-   - `prefers-reduced-motion: reduce` flattens animations and renders deterministic timelines (keeping `<canvas class="page-swarm-canvas">` as a static resting orthogonal grid at `data-swarm-state="static"` and using an instant accessible DOM lanyard fallback without WebGL 3D spin or spring oscillation); `.page-swarm-canvas` renders a Charcoal UI–style interactive `CursorGrid` (`gap: 28px`, `radius: 140px`, micro-crosses that light up in `--accent`, scale up, rotate to face the pointer, and slowly cool down afterwards, settling to `0% Idle CPU`), while the WebGL lanyard yields to `0% Idle CPU` when offscreen, dismissed, tab-hidden, or settled under reduced motion.
-4. **Overflow & Accessibility**:
-   - Root uses `overflow-x: clip` (preserving `position: sticky`).
-   - All controls have visible, instant `:focus-visible` `2px solid var(--accent)` focus outlines.
-   - Minimum body font size `14px–15px` and WCAG AA contrast (`>= 4.5:1`) verified across all 3 palettes.
+1. **No AI-Slop Decorations**: No gradient text, no neon multi-stop gradients on cards, no pulsing dots, no text-scramble (`decrypt`) gimmicks, no click sparks, no cursor spotlight/magnet gimmicks, no repeating-gradient stripes, and no layered multi-backdrop textures (dot matrices, crosshairs, contour arcs, rails, or film grain).
+2. **Always-Visible Content**: Scroll reveals only apply subtle vertical motion (`transform`) and never hide content at `opacity: 0`. Pages remain 100% readable without JavaScript and under `prefers-reduced-motion: reduce`.
+3. **Single Source of Truth (No Redundancy)**: `Open to Work` status lives once in the Hero (and on the back of the lanyard); Tech Stack appears once (no duplicate marquee); Contact channels are not repeated as icon buttons.
+4. **Flat Controls Inside Cards**: Buttons inside Bento cards use crisp `1px` borders and solid backgrounds without card-like drop shadows.
+5. **Contrast & Accessibility**: Minimum WCAG AA contrast (`>= 4.5:1` body, `>= 3:1` large text) across both Daylight and Obsidian; visible `2px solid var(--accent)` `:focus-visible` outlines; `overflow-x: clip` on root.
+6. **Motion Restraint**: Animate `transform` and `opacity` only; no `transition: all`.
 
 ---
 
 ## 6. Architecture Overview (`src/`)
 
-- `src/styles/variables.css`: `@property` color registrations, root `color-scheme` sync (`:root:has(...)`), + `daylight`, `obsidian`, `graphite` palette and `--bg-*` backdrop tokens.
-- `src/styles/base.css`: Global resets, `overflow-x: clip`, `:focus-visible`, typography helpers, reduced-motion guard.
-- `src/styles/backgrounds.css`: Full-page tri-mode CSS background atmosphere system (`.page-atmosphere` SVG film grain, `.page-swarm-canvas` Charcoal UI `CursorGrid` behind-cards canvas layer, `.page-stage-host` container-aligned vertical guide rails & crosshair `+` section dividers, `.bg-opening-stage` triple topglow, outer-gutter `.ambient-mesh` scroll-driven glow plumes, `.bg-blueprint-stage` diagonal prism light beam + center spine for `#tentang`/`#keahlian`, `.bg-dusk-band` 9-stop `oklab` smoothstep band + dual spotlight for `#pekerjaan`, `.bg-contour-stage` concentric technical contours for `#pengalaman`/`#pendidikan`, `.bg-closing-arcs` rings for `#kontak`, `.site-footer-horizon` dome rim, and `forced-colors`/`print` fallbacks).
-- `src/styles/components.css`: Clean Bento shell, frosted navbar (with segmented 3-icon theme switch), Hero Bento, Pipeline Bento, HyperFrames Showcase, Project Bento cards, Modal & Command Palette.
-- `src/styles/replicas.css`: Isolated CSS for all 5 interactive UI replicas (`BawangHub`, `Lapangku`, `PBL-IVSS`, `CUCI.IN`, `AIAAS`) + modal scale rules.
-- `src/components/HyperFramesFlow.astro` & `hyperframes/portfolio-showcase/index.html`: Deterministic motion architecture timeline component and standalone HyperFrames composition.
+- `src/styles/variables.css`: `@property` color registrations, `daylight` and `obsidian` tokens, typography and geometry variables.
+- `src/styles/base.css`: Global resets, `text-wrap: pretty`, `:focus-visible`, View Transitions theme cross-dissolve, reduced-motion guard.
+- `src/styles/backgrounds.css`: Single `.bg-opening-stage` hero glow with `forced-colors` and `print` fallbacks.
+- `src/styles/components.css`: Bento shell, sticky header, Hero, About/Skills, Projects, Experience/Education, Contact, and Modal styles.
+- `src/styles/replicas.css`: Isolated flat-stage CSS for all 5 interactive UI replicas.
+- `src/scripts/portfolio.ts`, `src/scripts/motion.ts`, `src/scripts/live-demo.ts`, `src/scripts/three-lanyard.ts`: Client interaction runtime (modal, theme switch, role tabs, skill bridge, project filters, CUCI.IN screen switcher, hero 3D lanyard).
