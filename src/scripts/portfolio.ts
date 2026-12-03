@@ -12,7 +12,6 @@ import {
   animateCloseOverlay,
   initPointerSpotlight,
   initHeroRoleDock,
-  initPageSwarm,
   initInteractiveLanyard,
   initProjectFilterAndSkillBridge,
   initMagnetElements,
@@ -683,7 +682,6 @@ export function initPortfolioApp(): void {
   // 10. Interactive Motion & Workbench Runtime (Spotlight, Role Dock, Page Swarm, Lanyard, React Bits Ports, Project Filters)
   initPointerSpotlight();
   initHeroRoleDock();
-  initPageSwarm();
   initInteractiveLanyard(notify);
   initProjectFilterAndSkillBridge(showProjectDetail, () => {
     fitPreviewsCached?.();

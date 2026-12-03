@@ -13,12 +13,10 @@ import Modal from '../components/Modal.astro';
 <Layout title="Maulana · Portofolio Junior System Analyst & Web/Mobile Developer">
   <Header />
 
-  <main id="beranda" class="page-stage-host">
+  <main id="beranda">
     <div class="bg-opening-stage">
-      <div class="ambient-mesh" aria-hidden="true"></div>
       <Hero />
     </div>
-    <hr class="section-rule" />
     <About />
     <Projects />
     <ExperienceEducation />
@@ -27,27 +25,6 @@ import Modal from '../components/Modal.astro';
 
   <Footer />
 
-  <!-- Stage 2: Scroll-Triggered Hanging Mini 3D Lanyard (Desktop Only > 1050px, Frontmost Normal Layer) -->
-  <aside
-    class="floating-lanyard"
-    id="floating-lanyard"
-    aria-label="Pintasan kartu lanyard 3D melayang"
-    data-hanging="false"
-    data-lanyard-flipped="false"
-    data-lanyard-ready="pending"
-    inert
-  >
-    <div class="floating-lanyard-three-stage" id="floating-lanyard-three"></div>
-    <button
-      type="button"
-      class="floating-lanyard-close"
-      id="floating-lanyard-close"
-      aria-label="Tutup pintasan lanyard"
-      title="Tutup kartu"
-    >
-      ×
-    </button>
-  </aside>
 
   <Modal />
 </Layout>
