@@ -1087,31 +1087,19 @@ body[data-palette='obsidian'] .theme-switch-btn[data-palette-option='obsidian'] 
 
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
     @keyframes sectionHeadReveal {
-      0% {
-        opacity: 0.22;
-        transform: translate3d(0, 14px, 0);
+      from {
+        transform: translate3d(0, 10px, 0);
       }
-      55% {
-        opacity: 0.88;
-        transform: translate3d(0, 3px, 0);
-      }
-      100% {
-        opacity: 1;
+      to {
         transform: translate3d(0, 0, 0);
       }
     }
 
     @keyframes rbAnimatedContent {
-      0% {
-        opacity: 0.18;
-        transform: translate3d(0, 16px, 0);
+      from {
+        transform: translate3d(0, 12px, 0);
       }
-      55% {
-        opacity: 0.86;
-        transform: translate3d(0, 4px, 0);
-      }
-      100% {
-        opacity: 1;
+      to {
         transform: translate3d(0, 0, 0);
       }
     }
@@ -1127,19 +1115,6 @@ body[data-palette='obsidian'] .theme-switch-btn[data-palette-option='obsidian'] 
       animation-timeline: view();
       animation-range: entry 0% entry 36%;
     }
-  }
-
-  html[data-reveal-fallback='true'] [data-reveal] {
-    opacity: 0;
-    transform: translate3d(0, 14px, 0);
-    transition:
-      opacity var(--dur-slow) var(--ease-smooth),
-      transform var(--dur-slow) var(--ease-smooth);
-  }
-
-  html[data-reveal-fallback='true'] [data-reveal].is-revealed {
-    opacity: 1;
-    transform: none;
   }
 }
 
@@ -2536,8 +2511,6 @@ footer {
 .tf-bl { bottom: 0; left: 0; border-width: 0 0 1px 1px; }
 .tf-br { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
 [data-decrypt-hover] { display: inline-block; }
-
-.rb-float-word { display: inline-block; transform-origin: 50% 100%; }
 .skill-row-body { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
 .exp-timeline-meta { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .exp-timeline-body { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
@@ -2588,38 +2561,6 @@ footer {
   }
   [data-flowing-row]:is(:hover, :focus-within) :is(h4, .cred-name, strong) { transform: translateX(4px); }
 
-  @keyframes rbScrollFloat {
-    from { transform: translate3d(0, 12px, 0) rotate(3deg) scale(0.96); opacity: 0.55; }
-    to { transform: none; opacity: 1; }
-  }
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    [data-scroll-float] { view-timeline-name: --quote-float; }
-    .rb-float-word {
-      animation: rbScrollFloat linear both;
-      animation-timeline: --quote-float;
-      animation-range: entry calc(var(--rb-word-i) * 8%) entry calc(75% + var(--rb-word-i) * 5%);
-    }
-  }
-  @supports not ((animation-timeline: view()) and (animation-range: entry)) {
-    html[data-editorial-motion] [data-scroll-float]:not(.is-entered) .rb-float-word {
-      opacity: 0.55;
-      transform: translate3d(0, 12px, 0) rotate(3deg) scale(0.96);
-    }
-    .rb-float-word {
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
-      transition-delay: calc(var(--rb-word-i) * 55ms);
-    }
-  }
-
-  @keyframes rbListEnter {
-    from { opacity: 0.45; translate: 0 14px; }
-    to { opacity: 1; translate: 0 0; }
-  }
-  html[data-editorial-motion] [data-animated-list]:not(.is-entered) { opacity: 0.45; }
-  html[data-editorial-motion] [data-animated-list].is-entered {
-    animation: rbListEnter 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
-    animation-delay: min(calc(var(--rb-list-i, 0) * 65ms), 260ms);
-  }
   @keyframes rbTimelinePulse {
     from { transform: scale(0.8); opacity: 0.5; }
     to { transform: scale(1); opacity: 1; }

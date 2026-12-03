@@ -15,7 +15,7 @@ import { EXPERIENCES, EDUCATION_INFO, CERTIFICATIONS } from '../data/projects';
 
   <div class="exp-grid">
     {EXPERIENCES.map((exp, idx) => (
-      <article class="exp-card" data-animated-list data-timeline-node style={`--rb-list-i: ${idx};`}>
+      <article class="exp-card" data-timeline-node style={`--rb-list-i: ${idx};`}>
         <div class="exp-timeline-meta">
           <span class="exp-period mono">{exp.period}</span>
           <span class="exp-type-badge mono">{exp.type}</span>
@@ -87,7 +87,7 @@ import { EXPERIENCES, EDUCATION_INFO, CERTIFICATIONS } from '../data/projects';
         </div>
         <ul class="cred-list">
           {CERTIFICATIONS.map((cert, idx) => (
-            <li class="cred-item" data-flowing-row data-animated-list data-timeline-node style={`--rb-list-i: ${idx};`}>
+            <li class="cred-item" data-flowing-row data-timeline-node style={`--rb-list-i: ${idx};`}>
               <div class="cred-item-top">
                 <strong class="cred-name">{cert.name}</strong>
                 <span class="ach-badge mono">{cert.issuer} · {cert.year}</span>

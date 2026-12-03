@@ -180,38 +180,14 @@ export function initHeroRoleDock(): void {
   }
 }
 
-/** Word float fallback, staggered list entries, and viewport-aware timeline nodes. */
+/** Highlights the experience timeline node currently in view. */
 export function initEditorialMotion(): void {
   if (typeof IntersectionObserver !== 'function') return;
-  const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const lists = document.querySelectorAll<HTMLElement>('[data-animated-list]');
-  const floats = document.querySelectorAll<HTMLElement>('[data-scroll-float]');
-  const supportsView = window.CSS?.supports('(animation-timeline: view()) and (animation-range: entry)');
-  const reveal = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-entered');
-      reveal.unobserve(entry.target);
-    });
-  }, { threshold: 0.12 });
-  lists.forEach(el => reveal.observe(el));
-  if (!supportsView) floats.forEach(el => reveal.observe(el));
-
   const nodes = document.querySelectorAll<HTMLElement>('[data-timeline-node]');
   const active = new IntersectionObserver(entries => {
     entries.forEach(entry => entry.target.classList.toggle('is-timeline-active', entry.isIntersecting));
   }, { rootMargin: '-15% 0px -35% 0px', threshold: 0.1 });
   nodes.forEach(el => active.observe(el));
-
-  const syncMotion = () => {
-    document.documentElement.toggleAttribute('data-editorial-motion', !media.matches);
-    if (media.matches) {
-      lists.forEach(el => el.classList.add('is-entered'));
-      floats.forEach(el => el.classList.add('is-entered'));
-    }
-  };
-  syncMotion();
-  media.addEventListener('change', syncMotion);
 }
 
 /* --------------------------------------------------------------------------
@@ -538,36 +514,6 @@ export function initInteractiveLanyard(onNotify?: (msg: string) => void): void {
 /* --------------------------------------------------------------------------
    7. SCROLL REVEAL & COUNT-UP
    -------------------------------------------------------------------------- */
-
-/**
- * Observes [data-reveal] containers ONLY as a progressive enhancement fallback
- * when CSS scroll-driven `animation-timeline: view()` is unsupported.
- */
-export function initAnimatedContent(): void {
-  if (prefersReducedMotion()) return;
-  const supportsViewTimeline =
-    typeof window.CSS?.supports === 'function' &&
-    window.CSS.supports('(animation-timeline: view()) and (animation-range: entry)');
-  if (supportsViewTimeline) return;
-
-  const targets = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
-  if (!targets.length || typeof IntersectionObserver !== 'function') return;
-
-  document.documentElement.dataset.revealFallback = 'true';
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        (entry.target as HTMLElement).classList.add('is-revealed');
-        observer.unobserve(entry.target);
-      });
-    },
-    { threshold: 0.08, rootMargin: '0px 0px -28px 0px' }
-  );
-
-  targets.forEach((el) => observer.observe(el));
-}
 
 /**
  * Animates factual counters [data-countup-target] once when entering viewport.

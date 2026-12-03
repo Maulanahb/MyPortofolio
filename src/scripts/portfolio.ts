@@ -13,7 +13,6 @@ import {
   initHeroRoleDock,
   initInteractiveLanyard,
   initProjectFilterAndSkillBridge,
-  initAnimatedContent,
   initEditorialMotion,
   initCountUp
 } from './motion';
@@ -680,7 +679,6 @@ export function initPortfolioApp(): void {
   initProjectFilterAndSkillBridge(showProjectDetail, () => {
     fitPreviewsCached?.();
   });
-  initAnimatedContent();
   initEditorialMotion();
   initCountUp();
 }
