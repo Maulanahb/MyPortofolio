@@ -254,6 +254,14 @@ export const TECH_ICONS: Record<string, TechIconDef> = {
     ],
     stroke: true,
   },
+  'aws': {
+    paths: ["M7 16a4 4 0 0 1-.3-8 6 6 0 0 1 11.4.7A3.7 3.7 0 0 1 18 16", "M6 19c3.5 2.2 8 2.2 12.2-.4", "M16 18l3-.5-.6 2.8"],
+    stroke: true,
+  },
+  'cloudflare': {
+    paths: ["M3 15h15a3.5 3.5 0 1 0-1-6.8A5 5 0 0 0 7.3 10a3 3 0 0 0-3.6 2", "M2 18h20"],
+    stroke: true,
+  },
   'muse': {
     paths: [
       "M9 18c0-3-3-4-3-8a6 6 0 0 1 12 0c0 4-3 5-3 8Z",

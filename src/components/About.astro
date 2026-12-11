@@ -64,7 +64,7 @@ import { SITE_CONFIG, SKILL_GROUPS } from '../data/projects';
     <div class="skills-head">
       <div>
         <h3 class="skills-main-title display" id="skills-title">Tech Stack &amp; Keahlian</h3>
-        <p class="section-subtitle skills-sub">Klik salah satu teknologi untuk melihat studi kasus proyek yang menggunakannya.</p>
+        <p class="section-subtitle skills-sub">Pilih keahlian untuk melihat konteks penggunaannya atau studi kasus yang terkait.</p>
       </div>
     </div>
 
@@ -92,7 +92,7 @@ import { SITE_CONFIG, SKILL_GROUPS } from '../data/projects';
         <article class={`skill-box ${group.proofs ? 'skill-card-wide' : ''}`} data-flowing-row data-reveal style={`--rb-list-i: ${idx};`}>
           <div class="skill-card-top">
             <h4 class="display">{group.title}</h4>
-            <span class="skill-subtitle">{group.subtitle}</span>
+            {group.subtitle && <span class="skill-subtitle">{group.subtitle}</span>}
           </div>
 
           <div class="skill-row-body">

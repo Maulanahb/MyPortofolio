@@ -132,7 +132,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     stack: ["Laravel", "PostgreSQL", "Tailwind CSS", "Alpine.js", "PHPUnit"],
     domains: ["web"],
-    skillIds: ["laravel", "php", "postgresql", "tailwindcss", "alpinedotjs", "prd", "erd", "git", "github"],
+    skillIds: ["laravel", "php", "postgresql", "tailwindcss", "alpinedotjs", "prd", "erd", "rbac", "git", "github"],
     theme: "pos",
     brandColor: "#0e7490",
     sfx: "CHA-CHING!",
@@ -260,7 +260,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     stack: ["PHP 8", "PostgreSQL", "JavaScript", "HTML & CSS", "RBAC"],
     domains: ["web"],
-    skillIds: ["php", "postgresql", "javascript", "erd", "git"],
+    skillIds: ["php", "postgresql", "javascript", "erd", "rbac", "git"],
     theme: "lab",
     brandColor: "#0A192F",
     sfx: "SCAN!",
@@ -331,7 +331,7 @@ export interface SkillIconItem {
 
 export interface SkillGroup {
   title: string;
-  subtitle: string;
+  subtitle?: string;
   icons?: SkillIconItem[];
   pills?: string[];
   proofs?: SoftSkillProof[];
@@ -407,46 +407,83 @@ export const PROCESS_STEPS: ProcessStep[] = [
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
-    title: "Web & Mobile",
-    subtitle: "Frontend, backend, dan aplikasi",
+    title: "Bahasa Pemrograman",
     icons: [
+      { name: "Java", iconId: "java" },
+      { name: "Python", iconId: "python" },
       { name: "PHP", iconId: "php" },
-      { name: "Laravel", iconId: "laravel" },
-      { name: "TypeScript", iconId: "typescript" },
       { name: "JavaScript", iconId: "javascript" },
-      { name: "React", iconId: "react" },
-      { name: "Node.js", iconId: "nodejs" },
-      { name: "Express.js", iconId: "express" },
-      { name: "Flutter", iconId: "flutter" },
-      { name: "Dart", iconId: "dart" },
-      { name: "Riverpod", iconId: "riverpod" },
-      { name: "Tailwind CSS", iconId: "tailwindcss" },
-      { name: "Alpine.js", iconId: "alpinedotjs" },
-      { name: "Python", iconId: "python" }
+      { name: "TypeScript", iconId: "typescript" },
+      { name: "Dart", iconId: "dart" }
     ]
   },
   {
-    title: "Database & Analisis Sistem",
-    subtitle: "Perancangan sistem dan pengelolaan data",
+    title: "Web Development",
+    icons: [
+      { name: "React", iconId: "react" },
+      { name: "Laravel", iconId: "laravel" },
+      { name: "Node.js", iconId: "nodejs" },
+      { name: "Express.js", iconId: "express" },
+      { name: "Tailwind CSS", iconId: "tailwindcss" },
+      { name: "Alpine.js", iconId: "alpinedotjs" }
+    ]
+  },
+  {
+    title: "Mobile Development",
+    icons: [
+      { name: "Flutter", iconId: "flutter" },
+      { name: "Riverpod", iconId: "riverpod" }
+    ]
+  },
+  {
+    title: "Basis Data",
     icons: [
       { name: "PostgreSQL", iconId: "postgresql" },
       { name: "MySQL", iconId: "mysql" },
-      { name: "Firebase & Firestore", iconId: "firebase" },
-      { name: "PRD & System Analysis", iconId: "prd" },
-      { name: "ERD & Database Design", iconId: "erd" }
+      { name: "Firebase (Firestore)", iconId: "firebase" }
     ]
   },
   {
-    title: "Cloud, AI & Tools",
-    subtitle: "Deployment, pengujian, pembayaran, dan alur kerja",
+    title: "Analisis dan Perancangan Sistem",
     icons: [
-      { name: "Git & GitHub", iconId: "git" },
-      { name: "GitHub Actions", iconId: "github" },
-      { name: "Docker", iconId: "docker" },
-      { name: "Google Cloud Run", iconId: "googlecloud" },
+      { name: "PRD", iconId: "prd" },
+      { name: "ERD", iconId: "erd" },
+      { name: "Perancangan hak akses pengguna", iconId: "rbac" },
+      { name: "Figma", iconId: "figma" }
+    ]
+  },
+  {
+    title: "Analisis Data",
+    icons: [
+      { name: "Power BI", iconId: "powerbi" }
+    ]
+  },
+  {
+    title: "Integrasi API",
+    icons: [
       { name: "Gemini API", iconId: "googlegemini" },
-      { name: "Midtrans", iconId: "midtrans" },
-      { name: "Figma", iconId: "figma" },
+      { name: "Midtrans", iconId: "midtrans" }
+    ]
+  },
+  {
+    title: "Cloud dan Deployment",
+    icons: [
+      { name: "AWS (Amazon Web Services)", iconId: "aws" },
+      { name: "Cloudflare", iconId: "cloudflare" },
+      { name: "Google Cloud Run", iconId: "googlecloud" },
+      { name: "Docker", iconId: "docker" }
+    ]
+  },
+  {
+    title: "Version Control dan CI/CD",
+    icons: [
+      { name: "Git", iconId: "git" },
+      { name: "GitHub Actions", iconId: "github" }
+    ]
+  },
+  {
+    title: "Tools",
+    icons: [
       { name: "Muse", iconId: "muse" },
       { name: "Hermes", iconId: "hermes" }
     ]
@@ -454,6 +491,10 @@ export const SKILL_GROUPS: SkillGroup[] = [
 ];
 
 export const SKILL_CONTEXT_NOTES: Record<string, string> = {
+  java: "Digunakan dalam pemrograman dasar dan tugas praktikum Java.",
+  aws: "Layanan cloud untuk infrastruktur dan deployment aplikasi.",
+  cloudflare: "Platform cloud untuk deployment dan pengelolaan layanan web.",
+  powerbi: "Digunakan untuk menyusun laporan dan dashboard analisis data.",
   python: "Digunakan pada mata kuliah Data Mining & eksplorasi pemrosesan data di D-IV SIB Polinema.",
   figma: "Digunakan untuk menyusun wireframe antarmuka dan design system sebelum tahap implementasi UI.",
   muse: "Digunakan sebagai alat bantu riset, eksplorasi ide, dan alur kerja pengembangan berbantuan AI.",

@@ -343,7 +343,11 @@ export function initProjectFilterAndSkillBridge(
         bridgeFilterBtn.style.display = bridgeFilterBtn.hidden ? 'none' : '';
       }
 
-      bridgeBar?.removeAttribute('hidden');
+      // Keep the detail beside the selected chip, even far down the list on mobile.
+      if (bridgeBar) {
+        chip.closest('.skill-row-body')?.append(bridgeBar);
+        bridgeBar.removeAttribute('hidden');
+      }
     });
   });
 

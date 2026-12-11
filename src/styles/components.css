@@ -1317,9 +1317,10 @@ body[data-palette='obsidian'] .theme-switch-btn[data-palette-option='obsidian'] 
   border: 0;
   border-bottom: 1px solid var(--line);
   border-radius: 0;
-  padding: 24px 12px;
+  padding: 13px 8px;
   display: grid;
-  grid-template-columns: minmax(220px, 0.32fr) minmax(0, 0.68fr);
+  align-items: baseline;
+  grid-template-columns: minmax(200px, 0.32fr) minmax(0, 0.68fr);
   gap: 28px;
   box-shadow: none;
 }
@@ -1391,7 +1392,17 @@ body[data-palette='obsidian'] .theme-switch-btn[data-palette-option='obsidian'] 
 }
 
 .skill-chip-name {
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+.skill-chip-item,
+.skill-chip {
+  max-width: 100%;
+}
+
+.skill-row-body .skill-bridge-bar {
+  margin: 10px 0 0;
 }
 
 .skill-pill-row {
@@ -2945,7 +2956,7 @@ footer {
   .about-grid,
   .edu-credentials-grid { padding: 4px 18px; }
   .skill-groups.si-skill-grid { padding: 2px 14px; }
-  .skill-box { padding: 20px 6px; }
+  .skill-box { padding: 14px 2px; gap: 8px; }
   .exp-grid {
     --exp-pad-l: 34px;
     --exp-line-x: 14px;
