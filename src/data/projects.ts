@@ -72,7 +72,7 @@ export const SITE_CONFIG: SiteConfig = {
   fullName: "Maulana Ahmad Bukhori",
   githubHandle: "Maulanahb",
   nim: "244107060133",
-  role: "System Analyst & Web / Mobile Developer",
+  role: "Junior System Analyst & Web/Mobile Developer",
   photoQuote: "Whatever my boss wants me to be or do",
   positioning: "Mahasiswa D-IV Sistem Informasi Bisnis di Politeknik Negeri Malang yang terbiasa menyusun kebutuhan sistem hingga mengimplementasikannya ke aplikasi web (Laravel & React) dan mobile (Flutter).",
   tagline: "Merancang kebutuhan sistem dan skema database hingga aplikasi web dan mobile siap dipakai.",
@@ -107,7 +107,7 @@ export const PROJECTS: ProjectItem[] = [
     cardMeta: "Kasir Laundry & Lacak Nota · Laravel, PostgreSQL",
     description: "Sistem kasir laundry. Pelanggan bisa cek status cucian cukup dengan nomor nota, tanpa perlu login.",
     category: "Kasir Laundry & Cek Status",
-    role: "System analyst dan full-stack developer di tim 5 developer. Saya menyusun dokumen kebutuhan sistem (PRD) dan rencana proyek, lalu membangun fitur cek status cucian, pembayaran, komplain, kelola akun, dan laporan keuangan.",
+    role: "Project Manager (PM) di tim lima orang. Saya menyusun rencana proyek dan dokumen kebutuhan sistem (PRD), lalu mengoordinasikan pengerjaan fitur kasir, cek nota, dan laporan.",
     problem: "Laundry kecil masih mencatat pesanan di buku. Pelanggan harus datang atau menelepon untuk tahu cuciannya sudah selesai, dan pemilik kesulitan merekap pemasukan tiap bulan.",
     approach: "Kebutuhan tiga pengguna (admin, kasir, pelanggan) saya susun lebih dulu dalam dokumen kebutuhan fitur sebelum dibangun memakai Laravel dan PostgreSQL. Setiap alur utama dilindungi tes otomatis di GitHub.",
     process: {
@@ -132,12 +132,13 @@ export const PROJECTS: ProjectItem[] = [
     ],
     stack: ["Laravel", "PostgreSQL", "Tailwind CSS", "Alpine.js", "PHPUnit"],
     domains: ["web"],
-    skillIds: ["laravel", "php", "postgresql", "tailwindcss", "alpinedotjs", "phpunit", "prd", "erd", "rbac", "git", "github"],
+    skillIds: ["laravel", "php", "postgresql", "tailwindcss", "alpinedotjs", "prd", "erd", "git", "github"],
     theme: "pos",
     brandColor: "#0e7490",
     sfx: "CHA-CHING!",
     sfxClass: "project-sfx-pos",
-    repoUrl: "https://github.com/Maulanahb/CUCI.IN"
+    repoUrl: "https://github.com/Maulanahb/CUCI.IN",
+    demoUrl: "https://portal-cuciin.web.id/"
   },
   {
     id: "bawanghub",
@@ -191,7 +192,7 @@ export const PROJECTS: ProjectItem[] = [
     cardMeta: "Aplikasi Booking Olahraga · Flutter, Midtrans",
     description: "Aplikasi Flutter untuk booking lapangan olahraga, dengan pembayaran Midtrans dan dashboard pendapatan untuk pemilik GOR.",
     category: "Booking Lapangan & Midtrans",
-    role: "Mobile developer di tim 4 developer. Saya menyiapkan struktur Firebase dan state management, membangun modul penyewa dan mitra GOR, memindahkan pembayaran ke Midtrans, dan membuat landing page-nya.",
+    role: "Project Manager (PM) di tim empat orang. Saya mengoordinasikan pengembangan alur pemesanan lapangan, pembayaran Midtrans, dan modul mitra GOR.",
     problem: "Booking lapangan biasanya lewat chat dan transfer manual. Pemilik GOR harus mengecek bukti bayar satu per satu, dan slot sering tertahan oleh penyewa yang tidak jadi bayar.",
     approach: "Aplikasi Flutter dengan tiga role (penyewa, mitra GOR, admin), data real-time di Firestore, dan pembayaran lewat Midtrans Snap. Booking yang tidak dibayar dalam 15 menit otomatis batal.",
     process: {
@@ -216,13 +217,13 @@ export const PROJECTS: ProjectItem[] = [
     ],
     stack: ["Flutter", "Dart", "Riverpod", "Firestore", "Midtrans", "Firebase Auth"],
     domains: ["mobile"],
-    skillIds: ["flutter", "dart", "riverpod", "firebase", "midtrans", "rbac", "git"],
+    skillIds: ["flutter", "dart", "riverpod", "firebase", "midtrans", "git"],
     theme: "sport",
     brandColor: "#1B6B3A",
     sfx: "TAP!",
     sfxClass: "project-sfx-sport",
     repoUrl: "https://github.com/Maulanahb/Lapangku",
-    demoUrl: "https://landing-page-lapangku.vercel.app"
+    demoUrl: "https://landing-page-lapangku.vercel.app/"
   },
   {
     id: "ivss",
@@ -234,7 +235,7 @@ export const PROJECTS: ProjectItem[] = [
     cardMeta: "Portal Lab & Panel Berita · PHP 8, PostgreSQL",
     description: "Portal web Laboratorium IVSS JTI Polinema untuk berita kegiatan, profil peneliti, dan fasilitas lab.",
     category: "Portal Lab & Panel Berita",
-    role: "Full-stack developer di tim 5 developer. Saya membangun seluruh panel admin berita, mempercepat statistik dashboard dengan ringkasan data siap pakai (Materialized View), dan merapikan halaman login serta tampilan publik.",
+    role: "Full-stack Developer (Panel Admin) di tim lima orang. Saya mengembangkan antarmuka dan backend pengelolaan berita serta menyiapkan ringkasan data PostgreSQL untuk dashboard admin.",
     problem: "Informasi Lab IVSS tersebar dan tidak ada tempat resmi untuk mempublikasikan berita kegiatan, profil dosen dan mahasiswa riset, serta fasilitas lab.",
     approach: "Portal PHP dan PostgreSQL dengan empat tingkat hak akses: pengunjung, admin lab, admin berita, dan kepala lab. Fokus utama saya adalah panel kelola berita serta percepatan muat halaman laporan statistik.",
     process: {
@@ -259,7 +260,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     stack: ["PHP 8", "PostgreSQL", "JavaScript", "HTML & CSS", "RBAC"],
     domains: ["web"],
-    skillIds: ["php", "postgresql", "javascript", "erd", "rbac", "git"],
+    skillIds: ["php", "postgresql", "javascript", "erd", "git"],
     theme: "lab",
     brandColor: "#0A192F",
     sfx: "SCAN!",
@@ -407,7 +408,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
 export const SKILL_GROUPS: SkillGroup[] = [
   {
     title: "Web & Mobile",
-    subtitle: "Frontend, backend, dan aplikasi mobile",
+    subtitle: "Frontend, backend, dan aplikasi",
     icons: [
       { name: "PHP", iconId: "php" },
       { name: "Laravel", iconId: "laravel" },
@@ -419,40 +420,44 @@ export const SKILL_GROUPS: SkillGroup[] = [
       { name: "Flutter", iconId: "flutter" },
       { name: "Dart", iconId: "dart" },
       { name: "Riverpod", iconId: "riverpod" },
-      { name: "Python", iconId: "python" },
       { name: "Tailwind CSS", iconId: "tailwindcss" },
-      { name: "Alpine.js", iconId: "alpinedotjs" }
+      { name: "Alpine.js", iconId: "alpinedotjs" },
+      { name: "Python", iconId: "python" }
     ]
   },
   {
     title: "Database & Analisis Sistem",
-    subtitle: "Perancangan sistem, struktur data, dan hak akses",
+    subtitle: "Perancangan sistem dan pengelolaan data",
     icons: [
       { name: "PostgreSQL", iconId: "postgresql" },
       { name: "MySQL", iconId: "mysql" },
       { name: "Firebase & Firestore", iconId: "firebase" },
       { name: "PRD & System Analysis", iconId: "prd" },
-      { name: "ERD & Database Design", iconId: "erd" },
-      { name: "RBAC", iconId: "rbac" }
+      { name: "ERD & Database Design", iconId: "erd" }
     ]
   },
   {
     title: "Cloud, AI & Tools",
-    subtitle: "Deployment, pengujian, pembayaran, dan kontrol versi",
+    subtitle: "Deployment, pengujian, pembayaran, dan alur kerja",
     icons: [
       { name: "Git & GitHub", iconId: "git" },
       { name: "GitHub Actions", iconId: "github" },
-      { name: "PHPUnit", iconId: "phpunit" },
       { name: "Docker", iconId: "docker" },
       { name: "Google Cloud Run", iconId: "googlecloud" },
       { name: "Gemini API", iconId: "googlegemini" },
-      { name: "Midtrans", iconId: "midtrans" }
+      { name: "Midtrans", iconId: "midtrans" },
+      { name: "Figma", iconId: "figma" },
+      { name: "Muse", iconId: "muse" },
+      { name: "Hermes", iconId: "hermes" }
     ]
   }
 ];
 
 export const SKILL_CONTEXT_NOTES: Record<string, string> = {
-  python: "Digunakan pada mata kuliah Data Mining & eksplorasi pemrosesan data di D-IV SIB Polinema."
+  python: "Digunakan pada mata kuliah Data Mining & eksplorasi pemrosesan data di D-IV SIB Polinema.",
+  figma: "Digunakan untuk menyusun wireframe antarmuka dan design system sebelum tahap implementasi UI.",
+  muse: "Digunakan sebagai alat bantu riset, eksplorasi ide, dan alur kerja pengembangan berbantuan AI.",
+  hermes: "Digunakan sebagai agen AI dan otomasi alur kerja selama riset dan pengembangan proyek."
 };
 
 export const EXPERIENCES: ExperienceItem[] = [
@@ -460,9 +465,9 @@ export const EXPERIENCES: ExperienceItem[] = [
     id: "exp-cuciin-pos",
     period: "2026",
     type: "Proyek Tim · Laravel",
-    role: "System Analyst & Full-Stack Developer",
+    role: "Project Manager (PM)",
     organization: "CUCI.IN — Kasir & Operasional Laundry",
-    summary: "Merancang alur dan kebutuhan sistem sekaligus mengerjakan modul utama kasir laundry dalam tim berisi 5 orang.",
+    summary: "Mengoordinasikan tim lima orang, menyusun kebutuhan sistem, dan ikut mengembangkan modul kasir laundry.",
     contributions: [
       "Menyusun rencana proyek, daftar kebutuhan sistem, perkiraan biaya server, serta desain tampilan awal.",
       "Membangun fitur cek nota publik, pencatatan transaksi, komplain, manajemen akun, dan laporan keuangan.",
@@ -488,9 +493,9 @@ export const EXPERIENCES: ExperienceItem[] = [
     id: "exp-lapangku-mobile",
     period: "2026",
     type: "Proyek Tim · Flutter",
-    role: "Mobile & Web Developer",
+    role: "Project Manager (PM)",
     organization: "Lapangku — Booking Lapangan Olahraga",
-    summary: "Mengembangkan aplikasi pemesanan lapangan olahraga berbasis Flutter dan Firebase dalam tim 4 orang.",
+    summary: "Mengoordinasikan tim empat orang dalam pengembangan aplikasi pemesanan lapangan olahraga dengan Flutter dan Firebase.",
     contributions: [
       "Menata struktur penyimpanan data di Firebase dan mengatur alur state aplikasi di Flutter.",
       "Menyambungkan pembayaran online Midtrans dengan aturan batal otomatis jika lewat 15 menit.",
@@ -502,9 +507,9 @@ export const EXPERIENCES: ExperienceItem[] = [
     id: "exp-ivss-web",
     period: "2025",
     type: "Proyek Tim · Web & Database",
-    role: "Web Developer",
+    role: "Full-stack Developer (Panel Admin)",
     organization: "Portal Lab Riset IVSS Polinema",
-    summary: "Mengembangkan halaman admin kelola berita serta merapikan kecepatan dashboard statistik lab dalam tim 5 orang.",
+    summary: "Mengembangkan antarmuka dan backend panel admin berita, termasuk ringkasan statistik dashboard lab di PostgreSQL.",
     contributions: [
       "Membangun fitur tulis, edit, hapus, cari, dan saring berita beserta catatan aktivitas admin.",
       "Menyiapkan ringkasan statistik di PostgreSQL agar dashboard cepat dimuat saat dibuka.",

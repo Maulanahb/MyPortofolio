@@ -1620,6 +1620,11 @@ body[data-palette='obsidian'] .theme-switch-btn[data-palette-option='obsidian'] 
   color: var(--muted);
 }
 
+.project-footer .project-landing-link {
+  align-self: flex-start;
+  margin-top: 6px;
+}
+
 .project-open-btn {
   width: 44px;
   height: 44px;
@@ -2339,6 +2344,17 @@ footer {
 
 .dialog-preview-head span:last-child {
   color: var(--accent);
+}
+
+.dialog-preview-links {
+  display: flex;
+  justify-content: flex-start;
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+}
+
+.dialog-preview-links[hidden] {
+  display: none;
 }
 
 .dialog-role-box {

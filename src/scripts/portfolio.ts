@@ -195,13 +195,16 @@ export function showProjectDetail(key: string): void {
     }
   }
 
-  const detailDemoUrl = document.getElementById('detail-demo-url') as HTMLAnchorElement | null;
-  if (detailDemoUrl) {
+  const detailDemoUrl = document.querySelector<HTMLAnchorElement>('#detail-demo-url');
+  const detailPreviewLinks = document.getElementById('detail-preview-links');
+  if (detailDemoUrl && detailPreviewLinks) {
+    detailPreviewLinks.hidden = !project.demoUrl;
     if (project.demoUrl) {
       detailDemoUrl.href = project.demoUrl;
-      detailDemoUrl.style.display = 'inline-flex';
+      detailDemoUrl.setAttribute('aria-label', `Lihat landing page ${project.title} (tab baru)`);
     } else {
-      detailDemoUrl.style.display = 'none';
+      detailDemoUrl.removeAttribute('href');
+      detailDemoUrl.removeAttribute('aria-label');
     }
   }
 

@@ -476,6 +476,17 @@ const isFeatured = project.id === 'cuciin';
     <div class="project-footer-text">
       <h3 class="project-name display">{project.title}</h3>
       <p class="project-meta">{project.cardMeta}</p>
+      {project.demoUrl && (
+        <a
+          class="button tiny project-landing-link"
+          href={project.demoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Lihat landing page ${project.title} (tab baru)`}
+        >
+          Lihat Landing Page <span aria-hidden="true">&#8599;</span>
+        </a>
+      )}
     </div>
     <button
       type="button"

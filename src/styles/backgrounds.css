@@ -1,7 +1,7 @@
 /* ==========================================================================
    BACKGROUND
-   One quiet layer only: a soft blue light behind the hero. Every other
-   section sits on the plain --paper canvas so the cards and content lead.
+   Soft light behind the Hero, with blueprint details around the portrait and
+   at a few section edges. Section centers and card surfaces remain plain.
    ========================================================================== */
 
 .bg-opening-stage {
@@ -24,8 +24,121 @@
   z-index: 1;
 }
 
+/* The soft-edged grid belongs to the portrait, not the text or the page. */
+.hero .photo-showcase-panel::before {
+  --blueprint-line: rgb(68 97 129 / 23%);
+  --blueprint-major: rgb(68 97 129 / 12%);
+  content: '';
+  position: absolute;
+  inset: -2% -10%;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--blueprint-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--blueprint-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--blueprint-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--blueprint-line) 1px, transparent 1px);
+  background-size: 104px 104px, 104px 104px, 26px 26px, 26px 26px;
+  background-position: center;
+  mask-image: radial-gradient(ellipse 50% 50% at center,
+    transparent 16%, rgb(0 0 0 / 45%) 42%, black 65%,
+    rgb(0 0 0 / 75%) 78%, transparent 100%);
+}
+
+body[data-palette='obsidian'] .hero .photo-showcase-panel::before {
+  --blueprint-line: rgb(110 149 190 / 25%);
+  --blueprint-major: rgb(110 149 190 / 14%);
+}
+
 @media (forced-colors: active), print {
-  .bg-opening-stage::before {
+  .bg-opening-stage::before,
+  .hero .photo-showcase-panel::before {
+    display: none;
+  }
+}
+
+/* Edge accents stay around section headings, not across the page. */
+:is(#tentang, #pekerjaan, #pengalaman) {
+  position: relative;
+}
+
+:is(#tentang, #pekerjaan, #pengalaman)::before {
+  --section-grid-minor: rgb(68 97 129 / 18%);
+  --section-grid-major: rgb(68 97 129 / 10%);
+  content: '';
+  position: absolute;
+  inset-block-start: var(--section-grid-top, 36px);
+  inset-inline-end: 0;
+  inline-size: min(27%, 340px);
+  block-size: 164px;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--section-grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--section-grid-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--section-grid-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--section-grid-minor) 1px, transparent 1px);
+  background-size: 104px 104px, 104px 104px, 26px 26px, 26px 26px;
+  background-position: var(--section-grid-edge, right) center;
+  mask-image: radial-gradient(ellipse 100% 50% at var(--section-grid-edge, right) center,
+    black 0%, rgb(0 0 0 / 53%) 39%, transparent 100%);
+}
+
+body[data-palette='obsidian'] :is(#tentang, #pekerjaan, #pengalaman)::before {
+  --section-grid-minor: rgb(110 149 190 / 20%);
+  --section-grid-major: rgb(110 149 190 / 12%);
+}
+
+/* One aligned grid, revealed by two uneven fades with a quiet center. */
+#pekerjaan::before {
+  --section-grid-minor: rgb(68 97 129 / 24%);
+  --section-grid-major: rgb(68 97 129 / 12%);
+  --section-grid-top: 8px;
+  --project-grids-inset: max(0px, calc((100vw - 1920px) / 2));
+  --project-grid-left: calc(var(--project-grids-inset) + clamp(12px, calc(61vw - 827px), 278px));
+  --project-grid-right: calc(100% - var(--project-grids-inset) - clamp(12px, calc(50vw - 680px), 254px));
+  --project-radius-left: min(32vw, clamp(150px, calc(40vw - 340px), 400px)) 94px;
+  --project-radius-right: min(27vw, clamp(110px, calc(32vw - 235px), 344px)) 65px;
+  --project-center-left: 94px;
+  --project-center-right: 71px;
+  inset-inline: 0;
+  inline-size: auto;
+  block-size: 188px;
+  background-position: left top;
+  mask-image:
+    radial-gradient(ellipse var(--project-radius-left) at var(--project-grid-left) var(--project-center-left),
+      black 0%, rgb(0 0 0 / 78%) 33%, rgb(0 0 0 / 30%) 65%, transparent 100%),
+    radial-gradient(ellipse var(--project-radius-right) at var(--project-grid-right) var(--project-center-right),
+      rgb(0 0 0 / 85%) 0%, rgb(0 0 0 / 54%) 40%, transparent 100%);
+}
+
+body[data-palette='obsidian'] #pekerjaan::before {
+  --section-grid-minor: rgb(110 149 190 / 26%);
+  --section-grid-major: rgb(110 149 190 / 14%);
+}
+
+#pengalaman::before {
+  --section-grid-top: 24px;
+}
+
+@media (max-width: 580px) {
+  :is(#tentang, #pekerjaan, #pengalaman)::before {
+    --section-grid-top: 14px;
+    inline-size: min(29%, 120px);
+    block-size: 94px;
+    opacity: 0.7;
+  }
+
+  #pekerjaan::before {
+    --section-grid-top: 0px;
+    --project-radius-left: min(28vw, 115px) 47px;
+    --project-radius-right: min(24vw, 96px) 38px;
+    --project-center-left: 47px;
+    --project-center-right: 46px;
+    inline-size: auto;
+  }
+}
+
+@media (forced-colors: active), print {
+  :is(#tentang, #pekerjaan, #pengalaman)::before {
     display: none;
   }
 }

@@ -334,13 +334,13 @@ export function initProjectFilterAndSkillBridge(
             pBtn.addEventListener('click', () => onOpenProject(proj.id));
             bridgeProjects.appendChild(pBtn);
           });
-          bridgeFilterBtn.removeAttribute('hidden');
         } else {
           bridgeSummary.textContent =
             SKILL_CONTEXT_NOTES[skillId] ||
             'Kompetensi pendukung di perkuliahan D-IV Sistem Informasi Bisnis Polinema.';
-          bridgeFilterBtn.setAttribute('hidden', '');
         }
+        bridgeFilterBtn.hidden = matchedProjects.length === 0;
+        bridgeFilterBtn.style.display = bridgeFilterBtn.hidden ? 'none' : '';
       }
 
       bridgeBar?.removeAttribute('hidden');
@@ -383,7 +383,7 @@ export function initInteractiveLanyard(onNotify?: (msg: string) => void): void {
 
   let modulePromise: Promise<LanyardModule> | null = null;
   let heroHandle: LanyardHandle | null = null;
-  let isHeroPastViewport = false;
+  let heroIsVisible = true;
   let destroyed = false;
 
   const loadEngine = (): Promise<LanyardModule> => {
@@ -441,7 +441,7 @@ export function initInteractiveLanyard(onNotify?: (msg: string) => void): void {
         return;
       }
       heroHandle = handle;
-      heroHandle.setVisible(!isHeroPastViewport);
+      heroHandle.setVisible(heroIsVisible);
     } catch {
       heroPanel.dataset.lanyardReady = 'pending';
     }
@@ -465,8 +465,8 @@ export function initInteractiveLanyard(onNotify?: (msg: string) => void): void {
     (entries) => {
       const entry = entries[0];
       if (!entry) return;
-      isHeroPastViewport = !entry.isIntersecting;
-      heroHandle?.setVisible(!isHeroPastViewport);
+      heroIsVisible = entry.isIntersecting;
+      heroHandle?.setVisible(entry.isIntersecting);
     },
     { threshold: 0 }
   );

@@ -52,6 +52,8 @@ export const TECH_ICON_BY_LABEL: Record<string, string[]> = {
   'Node.js': ['nodejs'],
   'Python': ['python'],
   'Figma': ['figma'],
+  'Muse': ['muse'],
+  'Hermes': ['hermes'],
   'PRD & Charter': ['prd'],
   'Database ERD': ['erd'],
   'SQL Indexing': ['matview'],
