@@ -641,7 +641,7 @@ const paintHeroFrontCanvas = (
   // Subtle top-right flip affordance chip (tiny minimal hint)
   ctx.save();
   drawRoundedBox(ctx, w - 134, 42, 86, 46, 23);
-  ctx.fillStyle = tokens.glass;
+  ctx.fillStyle = tokens.paper2;
   ctx.fill();
   ctx.strokeStyle = tokens.lineStrong;
   ctx.lineWidth = 2.5;
@@ -653,7 +653,7 @@ const paintHeroFrontCanvas = (
   ctx.fillText('↻', w - 91, 65);
   ctx.restore();
 
-  // Frosted floating dock overlay (EXACT name & quote)
+  // Solid nameplate, like ink on a matte badge.
   const dockPadX = 36;
   const dockW = w - dockPadX * 2;
   ctx.font = 'italic 400 32px "IBM Plex Sans", sans-serif';
@@ -665,7 +665,7 @@ const paintHeroFrontCanvas = (
 
   ctx.save();
   drawRoundedBox(ctx, dockPadX, dockY, dockW, dockH, 32);
-  ctx.fillStyle = tokens.isDark ? 'rgba(20, 20, 24, 0.86)' : 'rgba(255, 255, 255, 0.88)';
+  ctx.fillStyle = tokens.paper2;
   ctx.fill();
   ctx.strokeStyle = tokens.isDark ? 'rgba(255, 255, 255, 0.22)' : 'rgba(0, 0, 0, 0.14)';
   ctx.lineWidth = 3;
@@ -723,29 +723,6 @@ const paintHeroBackCanvas = (
   ctx.fillStyle = tokens.muted;
   ctx.font = '500 28px "IBM Plex Sans", sans-serif';
   ctx.fillText(SITE_CONFIG.program, padX, y + 52);
-
-  // Status Pill on Top Right
-  const pillW = 248;
-  const pillH = 54;
-  const pillX = w - padX - pillW;
-  const pillY = y + 4;
-  drawRoundedBox(ctx, pillX, pillY, pillW, pillH, 27);
-  ctx.fillStyle = tokens.paper;
-  ctx.fill();
-  ctx.strokeStyle = tokens.lineStrong;
-  ctx.lineWidth = 2.5;
-  ctx.stroke();
-
-  ctx.fillStyle = tokens.success;
-  ctx.beginPath();
-  ctx.arc(pillX + 34, pillY + pillH / 2, 8, 0, Math.PI * 2);
-  ctx.fill();
-
-  ctx.fillStyle = tokens.ink;
-  ctx.font = '600 25px "IBM Plex Sans", sans-serif';
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(SITE_CONFIG.availability, pillX + 54, pillY + pillH / 2 + 1);
 
   y += 108;
   ctx.strokeStyle = tokens.lineStrong;
@@ -1431,8 +1408,10 @@ export function mountThreeLanyard(container: HTMLElement, options: ThreeLanyardO
     normalMap: grain,
     normalScale: new THREE.Vector2(0.06, 0.06)
   });
-  frontMaterial.onBeforeCompile = injectFoil;
-  backMaterial.onBeforeCompile = injectFoil;
+  if (finishKey === 'holographic') {
+    frontMaterial.onBeforeCompile = injectFoil;
+    backMaterial.onBeforeCompile = injectFoil;
+  }
 
   const edgeMaterial = new THREE.MeshPhysicalMaterial();
   const metalMaterial = new THREE.MeshStandardMaterial({ metalness: 1 });
@@ -1539,10 +1518,11 @@ export function mountThreeLanyard(container: HTMLElement, options: ThreeLanyardO
     foilUniforms.foilAspect.value = layout.height / layout.width;
 
     edgeMaterial.color.setRGB(cardRgb[0] * 0.92, cardRgb[1] * 0.92, cardRgb[2] * 0.92, THREE.SRGBColorSpace);
-    edgeMaterial.roughness = Math.min(finish.roughness, 0.35);
+    const matteEdge = finishKey === 'matte';
+    edgeMaterial.roughness = matteEdge ? finish.roughness : Math.min(finish.roughness, 0.35);
     edgeMaterial.metalness = finish.metalness;
-    edgeMaterial.clearcoat = 1;
-    edgeMaterial.clearcoatRoughness = 0.08;
+    edgeMaterial.clearcoat = matteEdge ? 0 : 1;
+    edgeMaterial.clearcoatRoughness = matteEdge ? finish.clearcoatRoughness : 0.08;
 
     const metalLook = METALS[metalKey] || METALS.silver;
     metalMaterial.color.set(metalLook.color);
